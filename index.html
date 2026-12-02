@@ -32,7 +32,10 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid 
 .btn.rose{background:var(--rose);box-shadow:0 6px 0 var(--rose-d)}
 .btn.ghost{background:#fff;color:var(--ink);box-shadow:0 6px 0 var(--line)}
 .btn.small{min-height:52px;font-size:20px;padding:0 20px}
-.av{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--blush);font-size:40px;line-height:1;flex:none}
+.av{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#fff;font-size:40px;line-height:1;flex:none;overflow:hidden}
+.av img{width:84%;height:84%;object-fit:contain}
+.tav img{width:30px;height:30px;object-fit:contain;vertical-align:middle;margin-right:8px}
+.klist{display:flex;flex-wrap:wrap;gap:8px}.klist span{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:12px;background:#f6f3f8}.klist img{width:40px;height:40px;object-fit:contain}
 
 /* Start */
 .hero{background:linear-gradient(#86cff6,#cfeeff);display:flex;flex-direction:column;align-items:center;padding-top:calc(env(safe-area-inset-top,0px) + clamp(10px,2vh,24px));overflow:hidden}
@@ -169,10 +172,10 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid 
 .modal.on{display:flex}
 .sheet{background:#fff;border-radius:30px;padding:26px;width:min(880px,100%);max-height:92dvh;overflow:auto;display:flex;flex-direction:column;gap:18px;align-items:center}
 .sheet h2{font-size:34px}
-.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:12px;width:100%}
-.agrid button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px 12px;border-radius:22px;background:var(--paper);box-shadow:0 4px 0 var(--line);font:600 20px Fredoka,sans-serif}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:12px;width:100%}
+.agrid button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px 12px;border-radius:22px;background:var(--paper);box-shadow:0 4px 0 var(--line);font:600 clamp(16px,1.9vw,20px) Fredoka,sans-serif;overflow-wrap:anywhere;hyphens:auto}
 .agrid button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
-.agrid .av{width:78px;height:78px;font-size:52px;background:#fff}
+.agrid .av{width:96px;height:96px;font-size:52px;background:#fff;border-radius:22px}
 .sheet.pin{width:min(380px,100%)}
 .pdots{display:flex;gap:16px}
 .pdots i{width:22px;height:22px;border-radius:50%;border:3px solid var(--ink)}
@@ -337,21 +340,22 @@ tr.click{cursor:pointer}tr.click:hover,tr.click:active{background:#fbf6fd}
    In start(): A.task('Aufgabe') -> A.answer(gegeben, richtig) -> A.solved() bzw. A.step(nächsteRunde)
    Die Auswertung (Versuche, Fehler, Zeit) passiert dann automatisch.
    =================================================================== */
-const VERSION='Version 1.1 · Dezember 2026 · Online-Speicher';
-const ANIMALS=[['Löwe','🦁'],['Tiger','🐯'],['Bär','🐻'],['Panda','🐼'],['Koala','🐨'],['Fuchs','🦊'],['Hase','🐰'],['Katze','🐱'],['Hund','🐶'],['Maus','🐭'],['Frosch','🐸'],['Affe','🐵'],['Einhorn','🦄'],['Pinguin','🐧'],['Eule','🦉'],['Elefant','🐘'],['Giraffe','🦒'],['Zebra','🦓'],['Schildkröte','🐢'],['Igel','🦔'],['Delfin','🐬'],['Schmetterling','🦋'],['Biene','🐝'],['Marienkäfer','🐞']];
-const EMO=['🦁','🐯','🐻','🐼','🐨','🦊','🐰','🐱','🐶','🐭','🐸','🐵','🦄','🐧','🦉','🐘','🦒','🦓','🐢','🦔','🐬','🦋','🐝','🐞','🐷','🐮','🐴','🐔','🐥','🦆','🦅','🐺','🐗','🐹','🦝','🦘','🦥','🦦','🦩','🦜','🐙','🐳','🦈','🐌','🐿️','🦚','🦭','🐊','🦕','🐲'];
+const VERSION='Version 1.2 · Dezember 2026 · Klassenliste';
+/* KLASSENLISTE – fest hinterlegt (Bilder im Ordner „bilder“) */
+const KLASSE=['Meerschweinchen','Leopard','Luchs','Libelle','Maulwurf','Faultier','Salamander','Lemur','Nasenbär','Kobra','Dachs','Giraffe','Nashorn','Leguan','Dromedar','Löwe','Maus','Lama','Herr Reisner']
+  .map((name,i)=>{const nr=String(i+1).padStart(2,'0');return{id:'c'+nr,name,img:'bilder/'+nr+'.png'}});
 /* ===== ONLINE-SPEICHER =====
    Hier die Web-App-Adresse des Google-Skripts eintragen (siehe ANLEITUNG). Beispiel:
    const SERVER='https://script.google.com/macros/s/AKfy.../exec';                       */
 const SERVER='https://script.google.com/macros/s/AKfycbx4SVzfDGVD6eyaBd53Bu0iGjoEuaHg_gGdkvFjJsMCY0P7dgYD3AaFfheur68uWqUZ/exec';
-const defaults=()=>({children:ANIMALS.map((a,i)=>({id:'k'+(i+1),name:a[0],av:a[1]})),sessions:[],best:{},settings:{n:10,zero:false,sound:true,voice:true}});
+const defaults=()=>({children:KLASSE,sessions:[],best:{},settings:{n:10,zero:false,sound:true,voice:true}});
 let D=defaults(),TP=null,NET=null;
 async function api(action,data={}){if(!SERVER)throw new Error('noserver');
   const r=await fetch(SERVER,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({action},data)),redirect:'follow'});
   let j;try{j=await r.json()}catch(e){throw new Error('net')}if(!j.ok)throw new Error(j.error||'Fehler');return j}
 function setNet(ok){NET=ok;const e=document.getElementById('net');if(!e)return;e.className='net '+(SERVER?(ok?'on':'off'):'off');
   e.lastChild.textContent=!SERVER?'Online-Speicher noch nicht eingerichtet – Ergebnisse werden nicht gespeichert':ok?'Online verbunden – Ergebnisse werden gespeichert':'Keine Verbindung – Ergebnisse werden gesendet, sobald das Internet wieder da ist'}
-function applyCfg(j){if(Array.isArray(j.children)&&j.children.length)D.children=j.children;Object.assign(D.settings,j.settings||{});if(j.best)D.best=j.best;if(j.sessions)D.sessions=j.sessions}
+function applyCfg(j){Object.assign(D.settings,j.settings||{});if(j.best)D.best=j.best;if(j.sessions)D.sessions=j.sessions}
 async function loadConfig(){try{applyCfg(await api('config'));setNet(true)}catch(e){setNet(false);if(SERVER)setTimeout(loadConfig,20000)}}
 /* Spielrunden werden sofort online gesendet; nur bis zum erfolgreichen Senden im Arbeitsspeicher gehalten */
 const Q=new Map();let flushing=false;
@@ -363,6 +367,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
   if(SERVER&&navigator.sendBeacon)Q.forEach(b=>navigator.sendBeacon(SERVER,new Blob([JSON.stringify({action:'log',session:JSON.parse(b)})],{type:'text/plain'})))}else flush()});
 
 const $=s=>document.querySelector(s);
+const avImg=c=>`<img src="${esc(c.img)}" alt="">`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const rnd=n=>Math.floor(Math.random()*n);
@@ -489,13 +494,13 @@ const GAMES=[
 
 /* ================= Start & Menü ================= */
 let duoI=0;setInterval(()=>{const P=[[3,7],[4,6],[2,8],[1,9],[5,5]];duoI=(duoI+1)%P.length;$('#nL').textContent=P[duoI][0];$('#nR').textContent=P[duoI][1]},2600);
-function renderPick(){$('#pickGrid').innerHTML=D.children.map(c=>`<button data-id="${esc(c.id)}"><span class="av">${esc(c.av)}</span><span>${esc(c.name)}</span></button>`).join('')}
+function renderPick(){$('#pickGrid').innerHTML=D.children.map(c=>`<button data-id="${esc(c.id)}"><span class="av">${avImg(c)}</span><span>${esc(c.name)}</span></button>`).join('')}
 $('#pickBtn').onclick=()=>{renderPick();$('#pickModal').classList.add('on')};
-$('#pickGrid').onclick=e=>{const b=e.target.closest('button');if(!b)return;CH=D.children.find(c=>c.id===b.dataset.id);$('#pickAv').textContent=CH.av;$('#pickName').textContent=CH.name;$('#goBtn').disabled=false;$('#pickModal').classList.remove('on');sfx('tap');say('Hallo '+CH.name+'!')};
+$('#pickGrid').onclick=e=>{const b=e.target.closest('button');if(!b)return;CH=D.children.find(c=>c.id===b.dataset.id);$('#pickAv').innerHTML=avImg(CH);$('#pickName').textContent=CH.name;$('#goBtn').disabled=false;$('#pickModal').classList.remove('on');sfx('tap');say('Hallo '+CH.name+'!')};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.modal').classList.remove('on'));
 $('#goBtn').onclick=()=>{if(CH){renderMenu();show('menu')}};
 $('#switchBtn').onclick=()=>{CH=null;$('#pickAv').textContent='?';$('#pickName').textContent='Wer bist du? Tippe hier!';$('#goBtn').disabled=true;show('start')};
-function renderMenu(){$('#meAv').textContent=CH.av;$('#meHi').textContent='Hallo, '+CH.name+'!';
+function renderMenu(){$('#meAv').innerHTML=avImg(CH);$('#meHi').textContent='Hallo, '+CH.name+'!';
   const tot=GAMES.reduce((s,g)=>s+(D.best[CH.id+'|'+g.id]||0),0);$('#meStars').textContent=`★ ${tot} von ${GAMES.length*3} Sternen`;
   $('#tiles').innerHTML=GAMES.map((g,i)=>{const b=D.best[CH.id+'|'+g.id]||0;return `<button class="tile ${g.dark?'dk':''}" style="--c:${g.color}" data-i="${i}">${g.neu?'<span class="neu">NEU</span>':''}<span class="ic">${g.icon}</span><h3>${g.title}</h3><p>${g.sub}</p><span class="st">${[1,2,3].map(k=>`<svg viewBox="0 0 24 24" class="${k<=b?'on':''}">${STAR}</svg>`).join('')}</span></button>`}).join('')}
 $('#tiles').onclick=e=>{const t=e.target.closest('.tile');if(t)startGame(GAMES[+t.dataset.i])};
@@ -556,7 +561,7 @@ function tOv(){const ss=D.sessions.filter(inRange),T=agg(ss);
   return `<div class="kpis">${kpi(new Set(ss.map(s=>s.child)).size+' / '+D.children.length,'Kinder aktiv')}${kpi(T.n,'Spiele gestartet')}${kpi(T.tasks,'Aufgaben gelöst')}${kpi(T.att,'Versuche')}${kpi(T.err,'Fehlversuche')}${kpi(pct(T.err,T.att),'Fehlerquote')}${kpi(dur(T.time),'Lernzeit gesamt')}</div>
   <div class="tactions"><button class="tbtn" data-act="pdfclass">Klassen-PDF herunterladen</button><button class="tbtn alt" data-act="reload">Daten aktualisieren</button><span class="hint" style="margin:0">Stand: ${TS?fT(TS)+' Uhr':'–'} · Daten aus dem Online-Speicher</span></div>
   <div class="card2"><h3>Alle Kinder</h3><p class="hint">Tippe auf ein Kind für die Einzelauswertung. ${esc(rangeText())}</p><div class="scroll"><table><thead><tr><th>Kind</th><th class="n">Spiele</th><th class="n">Aufgaben</th><th class="n">Versuche</th><th class="n">Fehler</th><th>Fehlerquote</th><th class="n">Auf Anhieb richtig</th><th class="n">Lernzeit</th><th class="n">Zuletzt aktiv</th></tr></thead><tbody>
-  ${rows.map(({c,r})=>`<tr class="click" data-act="kid" data-id="${esc(c.id)}"><td>${esc(c.av)} ${esc(c.name)}</td>${r.n?`<td class="n">${r.n}</td><td class="n">${r.tasks}</td><td class="n">${r.att}</td><td class="n">${r.err}</td><td>${rq(r.err,r.att)}</td><td class="n">${pct(r.first,r.ftTasks)}</td><td class="n">${dur(r.time)}</td><td class="n">${fD(r.last)} ${fT(r.last)}</td>`:'<td colspan="8" class="muted">noch nicht gespielt</td>'}</tr>`).join('')}
+  ${rows.map(({c,r})=>`<tr class="click" data-act="kid" data-id="${esc(c.id)}"><td><span class="tav">${avImg(c)}</span>${esc(c.name)}</td>${r.n?`<td class="n">${r.n}</td><td class="n">${r.tasks}</td><td class="n">${r.att}</td><td class="n">${r.err}</td><td>${rq(r.err,r.att)}</td><td class="n">${pct(r.first,r.ftTasks)}</td><td class="n">${dur(r.time)}</td><td class="n">${fD(r.last)} ${fT(r.last)}</td>`:'<td colspan="8" class="muted">noch nicht gespielt</td>'}</tr>`).join('')}
   </tbody></table></div></div>`}
 
 function kidData(id){const ss=D.sessions.filter(s=>s.child===id&&inRange(s)).sort((a,b)=>b.start-a.start);
@@ -565,7 +570,7 @@ function kidData(id){const ss=D.sessions.filter(s=>s.child===id&&inRange(s)).sor
   return{ss,T:agg(ss),games,errs:Object.entries(e).sort((a,b)=>b[1]-a[1]).slice(0,10)}}
 function tKid(){if(!D.children.some(c=>c.id===TK))TK=D.children[0]&&D.children[0].id;const c=D.children.find(c=>c.id===TK);if(!c)return'<p>Keine Kinder angelegt.</p>';
   const{ss,T,games,errs}=kidData(c.id);
-  return `<div class="kidhead"><select id="kidSel" aria-label="Kind wählen">${D.children.map(k=>`<option value="${esc(k.id)}" ${k.id===c.id?'selected':''}>${esc(k.av)} ${esc(k.name)}</option>`).join('')}</select><button class="tbtn" data-act="pdfkid">PDF für ${esc(c.name)} herunterladen</button></div>
+  return `<div class="kidhead"><select id="kidSel" aria-label="Kind wählen">${D.children.map(k=>`<option value="${esc(k.id)}" ${k.id===c.id?'selected':''}>${esc(k.name)}</option>`).join('')}</select><button class="tbtn" data-act="pdfkid">PDF für ${esc(c.name)} herunterladen</button></div>
   <div class="kpis">${kpi(T.n,'Spiele gestartet')}${kpi(T.done,'Spiele beendet')}${kpi(T.tasks,'Aufgaben gelöst')}${kpi(T.att,'Versuche')}${kpi(T.err,'Fehlversuche')}${kpi(pct(T.err,T.att),'Fehlerquote')}${kpi(pct(T.first,T.ftTasks),'auf Anhieb richtig')}${kpi(dur(T.time),'Lernzeit')}</div>
   ${ss.length?`<div class="card2"><h3>Nach Spielen</h3><div class="scroll"><table><thead><tr><th>Spiel</th><th class="n">Gespielt</th><th class="n">Aufgaben</th><th class="n">Versuche</th><th class="n">Fehler</th><th>Fehlerquote</th><th class="n">Lernzeit</th><th class="n">Beste Sterne</th></tr></thead><tbody>
   ${games.map(({g,r})=>`<tr><td>${g.icon} ${g.title}</td><td class="n">${r.n}</td><td class="n">${r.tasks}</td><td class="n">${r.att}</td><td class="n">${r.err}</td><td>${rq(r.err,r.att)}</td><td class="n">${dur(r.time)}</td><td class="n">${'★'.repeat(D.best[c.id+'|'+g.id]||0)||'–'}</td></tr>`).join('')}</tbody></table></div></div>
@@ -574,15 +579,13 @@ function tKid(){if(!D.children.some(c=>c.id===TK))TK=D.children[0]&&D.children[0
   <div class="card2"><h3>Häufigste Fehler</h3>${errs.length?`<table><thead><tr><th>Aufgabe → falsche Antwort</th><th class="n">Anzahl</th></tr></thead><tbody>${errs.map(([k,v])=>`<tr><td>${esc(k)}</td><td class="n">${v}</td></tr>`).join('')}</tbody></table>`:'<p class="muted">Keine Fehler – toll!</p>'}</div>`
   :'<div class="card2"><p class="muted">In diesem Zeitraum hat '+esc(c.name)+' noch nicht gespielt.</p></div>'}`}
 
-const kidRow=c=>`<div class="krow" data-id="${esc(c.id)}"><select class="kav" aria-label="Bild">${EMO.concat(EMO.includes(c.av)?[]:[c.av]).map(e=>`<option ${e===c.av?'selected':''}>${esc(e)}</option>`).join('')}</select><input class="kname" value="${esc(c.name)}" maxlength="24" aria-label="Name"><button class="tbtn danger" data-act="delkid">Entfernen</button></div>`;
 function tSet(){const st=D.settings;
   return `<div class="card2"><h3>Spiel-Einstellungen</h3><div class="form">
   <label>Aufgaben pro Spiel <select data-set="n"><option value="5" ${st.n==5?'selected':''}>5</option><option value="10" ${st.n==10?'selected':''}>10</option></select></label>
   <label class="chk"><input type="checkbox" data-set="zero" ${st.zero?'checked':''}> 0 und 10 als verliebtes Paar einbeziehen</label>
   <label class="chk"><input type="checkbox" data-set="sound" ${st.sound?'checked':''}> Töne bei richtig / falsch</label>
   <label class="chk"><input type="checkbox" data-set="voice" ${st.voice?'checked':''}> Aufgaben automatisch vorlesen</label></div></div>
-  <div class="card2"><h3>Kinder (Tiernamen)</h3><p class="hint">Namen und Bilder ändern, Kinder hinzufügen oder entfernen. Ergebnisse bleiben beim Umbenennen erhalten.</p><div id="kidList">${D.children.map(kidRow).join('')}</div>
-  <div class="tactions"><button class="tbtn alt" data-act="addkid">+ Kind hinzufügen</button><button class="tbtn" data-act="savekids">Liste speichern</button></div></div>
+  <div class="card2"><h3>Klassenliste (${D.children.length})</h3><p class="hint">Die Namen und Bilder sind fest in der App hinterlegt. Änderungen bitte über Claude einspielen lassen.</p><div class="klist">${D.children.map(c=>`<span>${avImg(c)}${esc(c.name)}</span>`).join('')}</div></div>
   <div class="card2"><h3>PIN für den Lehrerbereich</h3><div class="form"><label>Neue PIN (4 Ziffern) <input id="newPin" inputmode="numeric" maxlength="4" autocomplete="off"></label><button class="tbtn" data-act="savepin">PIN speichern</button></div><p class="hint" style="margin-top:10px">Zugang: Auf dem Startbildschirm den Titel „Die verliebten Zahlen“ 2 Sekunden gedrückt halten.</p></div>
   <div class="card2"><h3>Daten</h3><p class="hint">Alle Ergebnisse werden ausschließlich online in deiner Google-Tabelle (Blatt „Spielrunden“) gespeichert – nicht auf den iPads. Derzeit ${D.sessions.length} Spielrunden. Einstellungen und Kinderliste gelten für alle iPads.</p>
   <div class="tactions"><button class="tbtn alt" data-act="reload">Daten aktualisieren</button><button class="tbtn danger" data-act="wipe">Alle Ergebnisse löschen</button></div></div>
@@ -598,10 +601,6 @@ $('#tMain').addEventListener('click',async e=>{const t=e.target.closest('[data-a
   else if(a==='pdfclass')makePDF(D.children.map(c=>c.id),'Klassenauswertung');
   else if(a==='pdfkid'){const c=D.children.find(c=>c.id===TK);makePDF([TK],'Auswertung-'+c.name)}
   else if(a==='reload')reloadT();
-  else if(a==='addkid'){$('#kidList').insertAdjacentHTML('beforeend',kidRow({id:'k'+uid(),name:'',av:EMO[rnd(EMO.length)]}));$('#kidList').lastElementChild.querySelector('input').focus()}
-  else if(a==='delkid')t.closest('.krow').remove();
-  else if(a==='savekids'){const list=[...document.querySelectorAll('#kidList .krow')].map(r=>({id:r.dataset.id,av:r.querySelector('.kav').value,name:r.querySelector('.kname').value.trim()})).filter(c=>c.name);
-    if(!list.length){toast('Mindestens ein Kind ist nötig.');return}try{await api('save',{pin:TP,children:list});D.children=list;renderT();toast('Kinderliste gespeichert – gilt für alle iPads')}catch(e){toast('Speichern fehlgeschlagen – Internet prüfen.')}}
   else if(a==='savepin'){const p=$('#newPin').value.trim();if(!/^\d{4}$/.test(p)){toast('Die PIN muss genau 4 Ziffern haben.');return}try{await api('save',{pin:TP,newPin:p});TP=p;$('#newPin').value='';toast('Neue PIN gespeichert')}catch(e){toast('Speichern fehlgeschlagen – Internet prüfen.')}}
   else if(a==='wipe'){if(await ask('Wirklich ALLE Ergebnisse aller Kinder im Online-Speicher löschen? Das kann nicht rückgängig gemacht werden.','Ja, löschen')){try{await api('wipe',{pin:TP});D.sessions=[];D.best={};renderT();toast('Alle Ergebnisse gelöscht')}catch(e){toast('Löschen fehlgeschlagen – Internet prüfen.')}}}
 });
