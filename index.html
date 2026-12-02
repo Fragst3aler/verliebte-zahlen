@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Verliebte Zahlen">
+<meta name="theme-color" content="#ff4f7b">
+<title>Die verliebten Zahlen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: fröhlich, warm, klar – für Kinder der 1. Klasse; Lehrerbereich ruhig und sachlich
+   IDEA: Zahlen sind kleine Figuren, die sich verlieben, wenn sie zusammen 10 ergeben
+   PICTURE: zwei runde Zahlenfiguren halten ein pochendes Herz auf einer grünen Wiese
+   COLOUR and TYPE: Himbeerrot, Himmelblau, Minze, Sonnengelb auf warmem Papier; Fredoka + Andika (Leselern-Schrift)
+   LAYOUT: große Kacheln, Tasten ab 60 px, für iPad hoch und quer */
+:root{--rose:#ff4f7b;--rose-d:#d93a63;--blush:#ffe1e9;--sun:#ffc93c;--sky:#4fb3e8;--mint:#21b89a;--mint-d:#158a73;--grape:#8c6cf0;--ink:#2b2340;--soft:#6f6788;--paper:#fff8f0;--line:#efe1d4;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{font:18px/1.45 Andika,"Comic Sans MS",system-ui,sans-serif;background:var(--paper);color:var(--ink);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;overscroll-behavior:none;overflow-x:hidden}
+h1,h2,h3{font-family:Fredoka,Andika,system-ui,sans-serif;font-weight:600;margin:0;line-height:1.1}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;padding:0}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid var(--sky);outline-offset:3px}
+.screen{display:none;min-height:100vh;min-height:100dvh;flex-direction:column;padding-bottom:env(safe-area-inset-bottom,0px)}
+.screen.on{display:flex}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:64px;padding:0 30px;border-radius:22px;font:600 26px Fredoka,sans-serif;background:var(--mint);color:#fff;box-shadow:0 6px 0 var(--mint-d);transition:transform .08s}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--mint-d)}
+.btn[disabled]{background:#d6cfdd;box-shadow:0 6px 0 #b9b0c4;cursor:default;transform:none}
+.btn.rose{background:var(--rose);box-shadow:0 6px 0 var(--rose-d)}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:0 6px 0 var(--line)}
+.btn.small{min-height:52px;font-size:20px;padding:0 20px}
+.av{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--blush);font-size:40px;line-height:1;flex:none}
+
+/* Start */
+.hero{background:linear-gradient(#86cff6,#cfeeff);display:flex;flex-direction:column;align-items:center;padding-top:calc(env(safe-area-inset-top,0px) + clamp(10px,2vh,24px));overflow:hidden}
+#duo{width:min(600px,92vw);height:auto;display:block;margin-bottom:-1px}
+.ground{height:22px;width:100%;background:#7bd389}
+#bigHeart{transform-box:fill-box;transform-origin:center;animation:beat 1.4s ease-in-out infinite}
+.titlebox{text-align:center;padding:clamp(16px,3vh,28px) 16px 0}
+#title{font-size:clamp(44px,6.4vw,72px);color:var(--rose);-webkit-touch-callout:none}
+.tag{font-size:clamp(22px,2.8vw,30px);margin:6px 0 0;color:var(--soft)}
+.who{display:flex;flex-direction:column;align-items:center;gap:22px;padding:clamp(18px,3vh,34px) 16px 40px}
+.picker{display:flex;align-items:center;gap:16px;width:min(520px,92vw);min-height:88px;padding:10px 22px 10px 12px;border-radius:28px;background:#fff;box-shadow:0 6px 0 var(--line),0 14px 30px rgba(43,35,64,.08);font:600 24px Fredoka,sans-serif;text-align:left}
+.picker #pickName{flex:1}
+.chev{font-size:26px;color:var(--soft)}
+.net{margin:0;font-size:15px;color:var(--soft);display:flex;align-items:center;gap:8px;text-align:center}
+.net i{width:10px;height:10px;border-radius:50%;background:#c3bbcf;flex:none}.net.on i{background:var(--mint)}.net.off i{background:var(--rose)}
+
+/* Menü */
+.mbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 14px) clamp(16px,3vw,32px) 14px;background:var(--rose);color:#fff}
+.me{display:flex;align-items:center;gap:14px}
+.me .av{background:#fff}
+.hi{font:600 clamp(26px,3vw,34px) Fredoka,sans-serif}
+.startot{font-size:18px;opacity:.95}
+.mtitle{text-align:center;font-size:clamp(28px,3.4vw,38px);padding:24px 16px 6px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:clamp(14px,2vw,24px);padding:14px clamp(16px,3vw,32px) 24px;max-width:1240px;margin:0 auto;width:100%}
+.tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:20px 20px 18px;border-radius:28px;background:var(--c);color:#fff;text-align:left;box-shadow:0 8px 0 rgba(0,0,0,.18);min-height:200px;overflow:hidden}
+.tile.dk{color:var(--ink)}
+.tile:active{transform:translateY(6px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.tile::before{content:"";position:absolute;right:-34px;bottom:-44px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.16)}
+.tile .ic{font-size:54px;line-height:1}
+.tile h3{font-size:28px}
+.tile p{margin:0;font-size:18px;opacity:.92}
+.st{margin-top:auto;display:flex;gap:3px}
+.st svg{width:28px;height:28px;fill:rgba(255,255,255,.4)}
+.dk .st svg{fill:rgba(43,35,64,.18)}
+.st svg.on{fill:#ffe066;filter:drop-shadow(0 1px 0 rgba(0,0,0,.2))}
+.neu{position:absolute;top:16px;right:-38px;transform:rotate(35deg);background:var(--sun);color:var(--ink);font:700 15px Fredoka,sans-serif;padding:4px 44px}
+.ver{text-align:center;color:var(--soft);font-size:14px;padding:6px 16px 24px}
+
+/* Spiel */
+.gbar{display:flex;align-items:center;gap:14px;padding:calc(env(safe-area-inset-top,0px) + 12px) clamp(14px,3vw,28px) 12px;background:var(--c,#ff4f7b);color:#fff}
+.gbar.dk{color:var(--ink)}
+.gbar h2{flex:1;font-size:clamp(26px,3.4vw,36px)}
+.round{width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.28);display:grid;place-items:center;flex:none}
+.round svg{width:32px;height:32px;fill:currentColor}
+.prog{display:flex;justify-content:center;gap:6px;padding:14px 10px 0;flex-wrap:wrap}
+.prog svg{width:30px;height:28px;fill:#eadbe2;transition:fill .3s,transform .3s}
+.prog svg.on{fill:var(--rose);transform:scale(1.15)}
+.instr{text-align:center;font-size:clamp(20px,2.4vw,26px);margin:8px 16px 0;color:var(--soft)}
+.garea{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,3.4vh,40px);padding:16px clamp(12px,3vw,32px) 28px}
+.hs{width:var(--hs,clamp(116px,16vw,172px));height:auto;overflow:visible;filter:drop-shadow(0 6px 0 rgba(0,0,0,.08));display:block}
+.hn{font:700 46px Fredoka,sans-serif;fill:#fff}
+.q .hn{fill:var(--rose)}
+.eq{display:flex;align-items:center;gap:clamp(8px,2vw,22px);flex-wrap:wrap;justify-content:center}
+.op{font:700 clamp(40px,6vw,64px) Fredoka,sans-serif;color:var(--soft)}
+.ten{font:700 clamp(64px,9vw,100px) Fredoka,sans-serif}
+.eq.love .hs{animation:beat .55s ease 2}
+.opts{display:flex;gap:clamp(12px,2.4vw,28px);flex-wrap:wrap;justify-content:center}
+.opt,.key{font:700 clamp(40px,5.5vw,58px) Fredoka,sans-serif;width:clamp(100px,13vw,130px);aspect-ratio:1;border-radius:28px;background:#fff;box-shadow:0 7px 0 var(--line),0 10px 24px rgba(43,35,64,.07);color:var(--ink)}
+.key{width:clamp(74px,9.4vw,96px);font-size:clamp(34px,4.4vw,46px);border-radius:22px}
+.pad{display:grid;grid-template-columns:repeat(6,auto);gap:clamp(10px,1.6vw,16px);justify-content:center}
+.opt:active,.key:active{transform:translateY(5px);box-shadow:0 2px 0 var(--line)}
+.right{background:var(--mint)!important;color:#fff!important;box-shadow:0 7px 0 var(--mint-d)!important}
+.wrong{animation:shake .45s;opacity:.3}
+.shake{animation:shake .45s!important}
+.pop{animation:pop .45s}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+@keyframes beat{50%{transform:scale(1.14)}}
+@keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+
+.frame{display:grid;grid-template-columns:repeat(5,1fr);border:7px solid var(--ink);border-radius:20px;background:#fff;overflow:hidden;width:min(580px,88vw)}
+.cell{aspect-ratio:1;display:grid;place-items:center;border-right:3px solid #ddd3e3;border-bottom:3px solid #ddd3e3}
+.cell:nth-child(5n){border-right:0}.cell:nth-child(n+6){border-bottom:0}
+.cell i{width:72%;aspect-ratio:1;border-radius:50%}
+.cell i.dot{background:radial-gradient(circle at 35% 30%,#ff9db8,#ff4f7b 60%,#d93a63)}
+.cell i.add{background:radial-gradient(circle at 35% 30%,#a8e0ff,#4fb3e8 60%,#2b8fc7);animation:pop .4s both}
+
+.mem{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(10px,1.8vw,18px);width:min(860px,100%)}
+.mem.m12{grid-template-columns:repeat(6,1fr)}
+@media (orientation:portrait){.mem.m12{grid-template-columns:repeat(4,1fr);width:min(640px,100%)}}
+.card{aspect-ratio:3/4;perspective:900px}
+.card .in{position:relative;display:block;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.card.up .in{transform:rotateY(180deg)}
+.card .back,.card .front{position:absolute;inset:0;border-radius:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center}
+.card .back{background:radial-gradient(circle,rgba(255,255,255,.18) 3px,transparent 4px) 0 0/22px 22px,var(--grape);box-shadow:0 6px 0 #6a4fcc}
+.card .back svg{width:42%;fill:rgba(255,255,255,.85)}
+.card .front{transform:rotateY(180deg);background:#fff;box-shadow:0 6px 0 var(--line);font:700 clamp(50px,7vw,78px) Fredoka,sans-serif;color:var(--rose)}
+.card.match .front{background:#e3faf3;box-shadow:0 6px 0 #9ee6cf;color:var(--mint-d)}
+
+.party{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(30px,4.5vh,52px) clamp(10px,2.4vw,28px);width:min(860px,100%);padding:10px 0 34px}
+.bub{position:relative;width:100%;max-width:128px;aspect-ratio:1/1.15;justify-self:center;border-radius:50% 50% 48% 48%/55% 55% 45% 45%;background:radial-gradient(circle at 34% 26%,rgba(255,255,255,.7),transparent 30%),var(--h);color:#fff;font:700 clamp(40px,5.5vw,56px) Fredoka,sans-serif;text-shadow:0 2px 0 rgba(0,0,0,.15);transform:rotate(var(--r));animation:bob 3s ease-in-out var(--d) infinite;transition:opacity .4s,scale .4s}
+.bub::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:30px;background:#b8aec6}
+.bub.sel{box-shadow:0 0 0 6px #fff,0 0 0 12px var(--ink)}
+.bub.gone{scale:0;opacity:0;pointer-events:none}
+@keyframes bob{50%{translate:0 -10px}}
+
+.fb{font:700 clamp(28px,4vw,40px) Fredoka,sans-serif;min-height:1.3em;margin:0;text-align:center}
+.fb.ok{color:var(--mint-d)}.fb.no{color:var(--rose-d)}
+.yn{display:flex;gap:clamp(16px,4vw,40px);flex-wrap:wrap;justify-content:center}
+.yn button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 30px 18px;border-radius:28px;background:#fff;box-shadow:0 7px 0 var(--line);font:600 26px Fredoka,sans-serif;min-width:210px}
+.yn button:active{transform:translateY(5px);box-shadow:0 2px 0 var(--line)}
+.yn .hs{--hs:88px}
+
+.sum{display:flex;align-items:center;gap:clamp(10px,2vw,22px);font:700 clamp(64px,10vw,112px) Fredoka,sans-serif;flex-wrap:wrap;justify-content:center}
+.box{display:inline-grid;place-items:center;min-width:1.3em;height:1.3em;border:6px dashed #e6ab00;border-radius:24px;color:#c99400;background:#fff6d6}
+.box.ok{border-style:solid;border-color:var(--mint);color:var(--mint-d);background:#e3faf3;animation:pop .4s}
+
+.g-regen{justify-content:stretch;align-items:stretch;padding:8px 0 0;gap:0}
+.rain{flex:1;display:flex;flex-direction:column;width:100%}
+.tgt{display:flex;align-items:center;justify-content:center;gap:14px;font:600 clamp(22px,3vw,30px) Fredoka,sans-serif;padding-bottom:8px}
+.tgt .hs{--hs:92px}
+.sky{flex:1;position:relative;overflow:hidden;min-height:380px;background:linear-gradient(#e6f5ff,#fff8f0)}
+.drop{position:absolute;top:0;width:clamp(100px,12vw,124px);will-change:transform}
+.drop .hs{width:100%}
+.drop.caught{animation:caught .4s forwards}
+.drop.bad{animation:bad .45s forwards}
+.drop.fade{opacity:0;transition:opacity .25s}
+@keyframes caught{to{opacity:0;scale:1.6}}
+@keyframes bad{to{opacity:0;rotate:25deg;scale:.6}}
+
+/* Fertig */
+#done{align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(circle at 50% 40%,#fff 0,var(--paper) 60%)}
+.bigstars{display:flex;gap:16px;justify-content:center;margin-bottom:18px}
+.bigstars svg{width:clamp(80px,12vw,120px);fill:#eadbe2}
+.bigstars svg.on{fill:var(--sun);animation:pop .5s both;filter:drop-shadow(0 5px 0 #e0a800)}
+.bigstars svg:nth-child(2){animation-delay:.2s;transform:translateY(-14px)}.bigstars svg:nth-child(3){animation-delay:.4s}
+#dTitle{font-size:clamp(36px,5vw,56px);color:var(--rose)}
+#dText{font-size:clamp(22px,2.6vw,28px);color:var(--soft);margin:12px 0 30px}
+.row{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+.conf{position:fixed;top:-50px;width:30px;pointer-events:none;animation:fall linear forwards;z-index:40}
+@keyframes fall{to{transform:translateY(115vh) rotate(260deg)}}
+
+/* Dialoge */
+.modal{position:fixed;inset:0;background:rgba(43,35,64,.45);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
+.modal.on{display:flex}
+.sheet{background:#fff;border-radius:30px;padding:26px;width:min(880px,100%);max-height:92dvh;overflow:auto;display:flex;flex-direction:column;gap:18px;align-items:center}
+.sheet h2{font-size:34px}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:12px;width:100%}
+.agrid button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px 12px;border-radius:22px;background:var(--paper);box-shadow:0 4px 0 var(--line);font:600 20px Fredoka,sans-serif}
+.agrid button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.agrid .av{width:78px;height:78px;font-size:52px;background:#fff}
+.sheet.pin{width:min(380px,100%)}
+.pdots{display:flex;gap:16px}
+.pdots i{width:22px;height:22px;border-radius:50%;border:3px solid var(--ink)}
+.pdots i.f{background:var(--ink)}
+.ppad{display:grid;grid-template-columns:repeat(3,84px);gap:12px}
+.ppad button{height:72px;border-radius:20px;background:var(--paper);font:600 30px Fredoka,sans-serif;box-shadow:0 4px 0 var(--line)}
+.sheet.ask{width:min(460px,100%);text-align:center}
+.sheet.ask p{margin:0;font-size:20px}
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,200%);opacity:0;background:var(--ink);color:#fff;padding:14px 22px;border-radius:16px;font-size:18px;z-index:60;transition:transform .3s;max-width:90vw;text-align:center}
+#toast.on{transform:translate(-50%,0);opacity:1}
+
+/* Lehrerbereich */
+.tscreen{background:#f6f3f8;-webkit-user-select:text;user-select:text;font-size:16px}
+.tbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:calc(env(safe-area-inset-top,0px) + 12px) clamp(14px,3vw,28px) 12px;background:var(--ink);color:#fff}
+.tbar h2{font-size:26px;margin-right:auto}
+.ttabs{display:flex;gap:6px;background:rgba(255,255,255,.12);padding:5px;border-radius:14px}
+.ttabs button{min-height:44px;padding:0 16px;border-radius:10px;font-weight:700;color:#fff}
+.ttabs button.on{background:#fff;color:var(--ink)}
+.tfilter{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px clamp(14px,3vw,28px);background:#fff;border-bottom:1px solid #e6e0ea}
+.chip{min-height:44px;padding:0 14px;border-radius:12px;background:#f1edf4;font-weight:700}
+.chip.on{background:var(--ink);color:#fff}
+.tscreen input,.tscreen select{font:16px Andika,sans-serif;min-height:44px;padding:0 10px;border:2px solid #ddd5e3;border-radius:12px;background:#fff;color:var(--ink)}
+.tmain{padding:18px clamp(14px,3vw,28px) 40px;max-width:1240px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.kpi{background:#fff;border-radius:16px;padding:12px 16px;border:1px solid #e6e0ea}
+.kpi b{display:block;font:600 28px Fredoka,sans-serif;white-space:nowrap}
+.kpi span{color:var(--soft);font-size:14px}
+.card2{background:#fff;border-radius:18px;border:1px solid #e6e0ea;padding:16px}
+.card2 h3{font-size:21px;margin-bottom:8px}
+.hint{color:var(--soft);font-size:14px;margin:0 0 10px}
+.muted{color:var(--soft)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--soft);font-weight:700;padding:8px;border-bottom:2px solid #eee6f0;white-space:nowrap}
+td{padding:10px 8px;border-bottom:1px solid #f1ecf4;vertical-align:middle}
+.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.click{cursor:pointer}tr.click:hover,tr.click:active{background:#fbf6fd}
+.rq{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.bar{height:10px;width:80px;background:#f1edf4;border-radius:6px;overflow:hidden;flex:none}
+.bar i{display:block;height:100%;background:var(--rose)}
+.log{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0}
+.log span{padding:4px 10px;border-radius:10px;font-size:14px;background:#e3faf3;color:#0f6b59}
+.log span.x{background:#ffe1e9;color:#b0284f}
+.tactions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tbtn{min-height:48px;padding:0 18px;border-radius:14px;background:var(--ink);color:#fff;font-weight:700}
+.tbtn.alt{background:#fff;color:var(--ink);border:2px solid #ddd5e3}
+.tbtn.danger{background:#fff;color:#c0264f;border:2px solid #f3b6c7}
+.kidhead{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.kidhead select{font-size:20px!important;min-height:52px!important}
+.form{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.form label{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chk input{width:26px;height:26px;min-height:0!important}
+.krow{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.krow .kname{flex:1;max-width:320px}
+.krow .kav{font-size:24px!important;width:76px}
+.status{font-size:13px;padding:3px 8px;border-radius:8px;background:#e3faf3;color:#0f6b59;white-space:nowrap}
+.status.ab{background:#fff1d6;color:#8a5a00}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<section id="start" class="screen on">
+  <div class="hero">
+    <svg id="duo" viewBox="0 0 400 262" role="img" aria-label="Zwei verliebte Zahlen halten ein Herz">
+      <defs><radialGradient id="gl" cx=".33" cy=".28" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+      <g fill="#fff" opacity=".92"><ellipse cx="62" cy="52" rx="36" ry="14"/><ellipse cx="80" cy="42" rx="22" ry="16"/><ellipse cx="336" cy="74" rx="34" ry="12"/><ellipse cx="350" cy="64" rx="20" ry="14"/></g>
+      <ellipse cx="200" cy="300" rx="290" ry="66" fill="#7bd389"/>
+      <ellipse cx="122" cy="240" rx="58" ry="8" fill="#000" opacity=".1"/><ellipse cx="278" cy="240" rx="58" ry="8" fill="#000" opacity=".1"/>
+      <path d="M176 128Q192 104 192 80M224 128Q208 104 208 80" stroke-width="11" stroke-linecap="round" fill="none" stroke="#ff4f7b"/>
+      <path d="M224 128Q208 104 208 80" stroke-width="11" stroke-linecap="round" fill="none" stroke="#4fb3e8"/>
+      <g id="bigHeart"><path transform="translate(168 30) scale(.64)" d="M50 90C22 70 4 52 4 31 4 16 16 5 29 5c9 0 16 5 21 13 5-8 12-13 21-13 13 0 25 11 25 26 0 21-18 39-46 59z" fill="#ff2e63"/></g>
+      <g>
+        <ellipse cx="98" cy="236" rx="20" ry="10" fill="#d93a63"/><ellipse cx="146" cy="236" rx="20" ry="10" fill="#d93a63"/>
+        <circle cx="122" cy="160" r="76" fill="#ff4f7b"/><circle cx="122" cy="160" r="76" fill="url(#gl)"/>
+        <circle cx="104" cy="128" r="13" fill="#fff"/><circle cx="108" cy="130" r="7" fill="#2b2340"/>
+        <circle cx="142" cy="128" r="13" fill="#fff"/><circle cx="146" cy="130" r="7" fill="#2b2340"/>
+        <ellipse cx="90" cy="152" rx="10" ry="6" fill="#ffb3c6"/><ellipse cx="158" cy="152" rx="10" ry="6" fill="#ffb3c6"/>
+        <path d="M110 150Q124 164 138 150" stroke="#2b2340" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <text id="nL" x="122" y="216" text-anchor="middle" font-size="56" font-family="Fredoka,sans-serif" font-weight="700" fill="#fff">3</text>
+      </g>
+      <g>
+        <ellipse cx="254" cy="236" rx="20" ry="10" fill="#2b8fc7"/><ellipse cx="302" cy="236" rx="20" ry="10" fill="#2b8fc7"/>
+        <circle cx="278" cy="160" r="76" fill="#4fb3e8"/><circle cx="278" cy="160" r="76" fill="url(#gl)"/>
+        <circle cx="258" cy="128" r="13" fill="#fff"/><circle cx="254" cy="130" r="7" fill="#2b2340"/>
+        <circle cx="296" cy="128" r="13" fill="#fff"/><circle cx="292" cy="130" r="7" fill="#2b2340"/>
+        <ellipse cx="244" cy="152" rx="10" ry="6" fill="#ffb3c6"/><ellipse cx="312" cy="152" rx="10" ry="6" fill="#ffb3c6"/>
+        <path d="M264 150Q278 164 292 150" stroke="#2b2340" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <text id="nR" x="278" y="216" text-anchor="middle" font-size="56" font-family="Fredoka,sans-serif" font-weight="700" fill="#fff">7</text>
+      </g>
+      <circle cx="192" cy="80" r="8" fill="#ff4f7b"/><circle cx="208" cy="80" r="8" fill="#4fb3e8"/>
+    </svg>
+    <div class="ground"></div>
+  </div>
+  <div class="titlebox">
+    <h1 id="title">Die verliebten Zahlen</h1>
+    <p class="tag">Zusammen sind wir 10!</p>
+  </div>
+  <div class="who">
+    <button id="pickBtn" class="picker"><span id="pickAv" class="av">?</span><span id="pickName">Wer bist du? Tippe hier!</span><span class="chev">▼</span></button>
+    <button id="goBtn" class="btn rose" disabled>Los geht's!</button>
+    <p id="net" class="net"><i></i><span>Verbinde …</span></p>
+  </div>
+</section>
+
+<section id="menu" class="screen">
+  <header class="mbar">
+    <div class="me"><span id="meAv" class="av"></span><div><div class="hi" id="meHi"></div><div class="startot" id="meStars"></div></div></div>
+    <button id="switchBtn" class="btn ghost small">Kind wechseln</button>
+  </header>
+  <h2 class="mtitle">Was möchtest du spielen?</h2>
+  <div id="tiles" class="tiles"></div>
+  <footer class="ver" id="ver"></footer>
+</section>
+
+<section id="game" class="screen">
+  <header class="gbar" id="gbar">
+    <button class="round" id="gHome" aria-label="Zurück zum Menü"><svg viewBox="0 0 24 24"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z"/></svg></button>
+    <h2 id="gTitle"></h2>
+    <button class="round" id="gSay" aria-label="Vorlesen"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button>
+  </header>
+  <div class="prog" id="gProg"></div>
+  <p class="instr" id="gInstr"></p>
+  <main id="gArea" class="garea"></main>
+</section>
+
+<section id="done" class="screen">
+  <div class="bigstars" id="dStars"></div>
+  <h1 id="dTitle"></h1>
+  <p id="dText"></p>
+  <div class="row"><button class="btn rose" id="again">Nochmal!</button><button class="btn ghost" id="toMenu">Andere Spiele</button></div>
+</section>
+
+<section id="teacher" class="screen tscreen">
+  <header class="tbar">
+    <h2>Lehrerbereich</h2>
+    <nav class="ttabs"><button data-tab="ov" class="on">Übersicht</button><button data-tab="kid">Einzelkind</button><button data-tab="set">Einstellungen</button></nav>
+    <button class="tbtn alt" id="tReload">Aktualisieren</button><button class="tbtn alt" id="tClose">Schließen</button>
+  </header>
+  <div class="tfilter" id="tFilter">
+    <strong>Zeitraum:</strong>
+    <button class="chip" data-r="1">Heute</button><button class="chip" data-r="7">7 Tage</button><button class="chip" data-r="30">30 Tage</button><button class="chip on" data-r="0">Alles</button>
+    <span>von</span><input type="date" id="fFrom"><span>bis</span><input type="date" id="fTo">
+  </div>
+  <main id="tMain" class="tmain"></main>
+</section>
+
+<div id="pickModal" class="modal"><div class="sheet"><h2>Wer bist du?</h2><div id="pickGrid" class="agrid"></div><button class="btn ghost small" data-close>Zurück</button></div></div>
+<div id="pinModal" class="modal"><div class="sheet pin"><h2>Lehrerbereich</h2><p style="margin:0">Bitte PIN eingeben</p><div class="pdots" id="pdots"><i></i><i></i><i></i><i></i></div><div class="ppad" id="ppad"></div></div></div>
+<div id="askModal" class="modal"><div class="sheet ask"><p id="askText"></p><div class="row"><button class="tbtn alt" id="askNo">Abbrechen</button><button class="tbtn" id="askYes">OK</button></div></div></div>
+<div id="toast"></div>
+
+<script>
+{
+/* ===================================================================
+   NEUE SPIELE HINZUFÜGEN:
+   Ein Objekt in die Liste GAMES (weiter unten) einfügen:
+   {id:'eindeutig', title:'Name', sub:'Kurzbeschreibung', icon:'🎯', color:'#hex',
+    dark:true (bei hellen Farben), neu:true (zeigt "NEU"), ft:false (wenn "auf Anhieb" keinen Sinn ergibt),
+    total:()=>Anzahl (optional, sonst Einstellung), say:'Anleitung zum Vorlesen',
+    start(el, A){ ... } }
+   In start(): A.task('Aufgabe') -> A.answer(gegeben, richtig) -> A.solved() bzw. A.step(nächsteRunde)
+   Die Auswertung (Versuche, Fehler, Zeit) passiert dann automatisch.
+   =================================================================== */
+const VERSION='Version 1.1 · Dezember 2026 · Online-Speicher';
+const ANIMALS=[['Löwe','🦁'],['Tiger','🐯'],['Bär','🐻'],['Panda','🐼'],['Koala','🐨'],['Fuchs','🦊'],['Hase','🐰'],['Katze','🐱'],['Hund','🐶'],['Maus','🐭'],['Frosch','🐸'],['Affe','🐵'],['Einhorn','🦄'],['Pinguin','🐧'],['Eule','🦉'],['Elefant','🐘'],['Giraffe','🦒'],['Zebra','🦓'],['Schildkröte','🐢'],['Igel','🦔'],['Delfin','🐬'],['Schmetterling','🦋'],['Biene','🐝'],['Marienkäfer','🐞']];
+const EMO=['🦁','🐯','🐻','🐼','🐨','🦊','🐰','🐱','🐶','🐭','🐸','🐵','🦄','🐧','🦉','🐘','🦒','🦓','🐢','🦔','🐬','🦋','🐝','🐞','🐷','🐮','🐴','🐔','🐥','🦆','🦅','🐺','🐗','🐹','🦝','🦘','🦥','🦦','🦩','🦜','🐙','🐳','🦈','🐌','🐿️','🦚','🦭','🐊','🦕','🐲'];
+/* ===== ONLINE-SPEICHER =====
+   Hier die Web-App-Adresse des Google-Skripts eintragen (siehe ANLEITUNG). Beispiel:
+   const SERVER='https://script.google.com/macros/s/AKfy.../exec';                       */
+const SERVER='';
+const defaults=()=>({children:ANIMALS.map((a,i)=>({id:'k'+(i+1),name:a[0],av:a[1]})),sessions:[],best:{},settings:{n:10,zero:false,sound:true,voice:true}});
+let D=defaults(),TP=null,NET=null;
+async function api(action,data={}){if(!SERVER)throw new Error('noserver');
+  const r=await fetch(SERVER,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({action},data)),redirect:'follow'});
+  let j;try{j=await r.json()}catch(e){throw new Error('net')}if(!j.ok)throw new Error(j.error||'Fehler');return j}
+function setNet(ok){NET=ok;const e=document.getElementById('net');if(!e)return;e.className='net '+(SERVER?(ok?'on':'off'):'off');
+  e.lastChild.textContent=!SERVER?'Online-Speicher noch nicht eingerichtet – Ergebnisse werden nicht gespeichert':ok?'Online verbunden – Ergebnisse werden gespeichert':'Keine Verbindung – Ergebnisse werden gesendet, sobald das Internet wieder da ist'}
+function applyCfg(j){if(Array.isArray(j.children)&&j.children.length)D.children=j.children;Object.assign(D.settings,j.settings||{});if(j.best)D.best=j.best;if(j.sessions)D.sessions=j.sessions}
+async function loadConfig(){try{applyCfg(await api('config'));setNet(true)}catch(e){setNet(false);if(SERVER)setTimeout(loadConfig,20000)}}
+/* Spielrunden werden sofort online gesendet; nur bis zum erfolgreichen Senden im Arbeitsspeicher gehalten */
+const Q=new Map();let flushing=false;
+function queue(s){Q.set(s.id,JSON.stringify(s));flush()}
+async function flush(){if(flushing||!Q.size||!SERVER)return;flushing=true;
+  try{for(const[id,body]of[...Q]){await api('log',{session:JSON.parse(body)});if(Q.get(id)===body)Q.delete(id)}setNet(true)}catch(e){setNet(false)}flushing=false}
+setInterval(flush,15000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){if(G&&G.sess.attempts&&!G.sess.done)Q.set(G.sess.id,JSON.stringify(G.sess));
+  if(SERVER&&navigator.sendBeacon)Q.forEach(b=>navigator.sendBeacon(SERVER,new Blob([JSON.stringify({action:'log',session:JSON.parse(b)})],{type:'text/plain'})))}else flush()});
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const rnd=n=>Math.floor(Math.random()*n);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const POOL=()=>D.settings.zero?[0,1,2,3,4,5,6,7,8,9,10]:[1,2,3,4,5,6,7,8,9];
+const PAIRS=()=>{const p=[[1,9],[2,8],[3,7],[4,6],[5,5]];if(D.settings.zero)p.push([0,10]);return p};
+function deck(){let d=[],last=null;return()=>{if(!d.length){d=shuffle(POOL());if(d[0]===last)d.push(d.shift())}last=d.shift();return last}}
+const HP='M50 90C22 70 4 52 4 31 4 16 16 5 29 5c9 0 16 5 21 13 5-8 12-13 21-13 13 0 25 11 25 26 0 21-18 39-46 59z';
+const heart=(v,c='#ff4f7b',cls='')=>`<svg class="hs ${cls}" viewBox="0 0 100 94" aria-label="${v}"><path d="${HP}" fill="${c}"/><path d="M20 24c4-8 13-10 19-5" stroke="#fff" stroke-opacity=".55" stroke-width="6" fill="none" stroke-linecap="round"/><text x="50" y="52" text-anchor="middle" dominant-baseline="middle" class="hn">${v}</text></svg>`;
+const STAR='<path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7-6.3-3.9-6.3 3.9 1.7-7L2 9.5l7.1-.6z"/>';
+const BUBC=['#ff4f7b','#4fb3e8','#21b89a','#8c6cf0','#ff8a3d','#e0a800','#d9468f'];
+
+function show(id){if(id!=='done')document.querySelectorAll('.conf').forEach(e=>e.remove());document.querySelectorAll('.screen').forEach(e=>e.classList.toggle('on',e.id===id));window.scrollTo(0,0)}
+let tt;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),3200)}
+function ask(text,yes='OK'){return new Promise(r=>{$('#askText').textContent=text;$('#askYes').textContent=yes;const m=$('#askModal');m.classList.add('on');const done=v=>{m.classList.remove('on');r(v)};$('#askYes').onclick=()=>done(true);$('#askNo').onclick=()=>done(false)})}
+
+/* Ton & Sprache */
+let AC=null;
+function tone(f,t0,d,type='sine',vol=.18){const t=AC.currentTime+t0,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.05)}
+function sfx(k){if(!D.settings.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+  if(k==='ok'){tone(660,0,.15,'triangle');tone(880,.1,.28,'triangle')}
+  else if(k==='no'){tone(230,0,.2,'square',.06);tone(180,.12,.25,'square',.06)}
+  else if(k==='tap')tone(540,0,.07,'sine',.1);
+  else if(k==='win')[523,659,784,1047].forEach((f,i)=>tone(f,i*.13,.32,'triangle'))}catch(e){}}
+function say(t,force){if((!D.settings.voice&&!force)||!('speechSynthesis'in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';u.rate=.9;const v=speechSynthesis.getVoices().find(v=>/^de/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+
+/* Spiel-Steuerung und Aufzeichnung */
+let CH=null,G=null;
+const A={
+  task(label){if(G)G.cur={label,t0:Date.now(),tries:0}},
+  answer(given,ok,label){if(!G)return ok;const c=G.cur||(G.cur={label:label||'',t0:Date.now(),tries:0});c.tries++;const s=G.sess;s.attempts++;if(!ok)s.errors++;
+    s.log.push({task:label||c.label,given:String(given),ok:!!ok,ms:Date.now()-c.t0,at:Date.now()});s.end=Date.now();
+    if(s.attempts%5===0)queue(s);sfx(ok?'ok':'no');return ok},
+  solved(first){if(!G||G.sess.done)return;const s=G.sess;s.solved++;if(first===undefined?(G.cur&&G.cur.tries===1):first)s.first++;s.end=Date.now();prog();if(s.solved>=s.total)finish()},
+  step(fn,first){A.solved(first);if(G&&!G.sess.done)fn()},
+  later(fn,ms){const g=G;if(!g)return;const id=setTimeout(()=>{if(G===g)fn()},ms);g.timers.push(id);return id}
+};
+function startGame(def){stopGame();const total=def.total?def.total():D.settings.n;
+  G={def,timers:[],raf:0,cur:null,saved:false,sess:{id:uid(),child:CH.id,name:CH.name,game:def.id,title:def.title,start:Date.now(),end:Date.now(),total,solved:0,first:0,attempts:0,errors:0,done:false,ft:def.ft!==false,log:[]}};
+  $('#gTitle').textContent=def.title;$('#gInstr').textContent=def.say;$('#game').style.setProperty('--c',def.color);$('#gbar').classList.toggle('dk',!!def.dark);
+  prog();show('game');const el=$('#gArea');el.innerHTML='';el.className='garea g-'+def.id;def.start(el,A);say(def.say)}
+function stopGame(){if(!G)return;if(G.sess.attempts&&!G.sess.done)queue(G.sess);G.timers.forEach(clearTimeout);cancelAnimationFrame(G.raf);G=null;try{speechSynthesis.cancel()}catch(e){}}
+function prog(){const s=G.sess;$('#gProg').innerHTML=Array.from({length:s.total},(_,i)=>`<svg viewBox="0 0 100 94" class="${i<s.solved?'on':''}"><path d="${HP}"/></svg>`).join('')}
+function finish(){const s=G.sess,def=G.def;s.done=true;s.end=Date.now();const st=s.errors<=1?3:s.errors<=4?2:1;const k=CH.id+'|'+def.id;D.best[k]=Math.max(D.best[k]||0,st);s.stars=st;queue(s);A.later(()=>{stopGame();showDone(def,s,st)},900)}
+function showDone(def,s,st){$('#dStars').innerHTML=[1,2,3].map(i=>`<svg viewBox="0 0 24 24" class="${i<=st?'on':''}">${STAR}</svg>`).join('');
+  const t=['','Gut gemacht','Toll gemacht','Super gemacht'][st]+', '+CH.name+'!';$('#dTitle').textContent=t;
+  $('#dText').textContent=`${s.total} Aufgaben geschafft`+(s.errors?` · ${s.errors}× daneben getippt`:' · ganz ohne Fehler!');
+  $('#again').onclick=()=>startGame(def);show('done');sfx('win');say(t);confetti()}
+function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<34;i++){const e=document.createElement('div');e.className='conf';e.innerHTML=`<svg viewBox="0 0 100 94"><path d="${HP}" fill="${BUBC[i%BUBC.length]}"/></svg>`;e.style.left=rnd(100)+'vw';e.style.animationDuration=(2.2+Math.random()*1.8)+'s';e.style.animationDelay=(Math.random()*.8)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),5000)}}
+
+/* ================= DIE SPIELE ================= */
+const GAMES=[
+{id:'partner',title:'Herzpartner',sub:'Finde die verliebte Zahl',icon:'💞',color:'#ff4f7b',say:'Finde die verliebte Zahl! Zusammen ergeben sie 10.',
+ start(el,A){const next=deck();
+  const round=()=>{const n=next(),p=10-n;A.task(`${n} + ? = 10`);const o=new Set([p]);while(o.size<4)o.add(rnd(11));
+   el.innerHTML=`<div class="eq">${heart(n)}<b class="op">+</b><div class="slot">${heart('?','#ffd3de','q')}</div><b class="op">=</b><div class="ten">10</div></div><div class="opts">${shuffle([...o]).map(v=>`<button class="opt" data-v="${v}">${v}</button>`).join('')}</div>`;
+   el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const v=+b.dataset.v;
+    if(A.answer(v,v===p)){b.classList.add('right');el.querySelectorAll('.opt').forEach(x=>x.disabled=true);el.querySelector('.slot').innerHTML=heart(v,'#4fb3e8','pop');el.querySelector('.eq').classList.add('love');A.later(()=>A.step(round),1100)}
+    else{b.classList.add('wrong');b.disabled=true}})};
+  round()}},
+{id:'feld',title:'Zehnerfeld',sub:'Wie viele fehlen bis 10?',icon:'🔴',color:'#ff8a3d',say:'Wie viele Punkte fehlen bis 10?',
+ start(el,A){const next=deck();
+  const round=()=>{const n=next(),p=10-n;A.task(`${n} Punkte: ? fehlen`);
+   el.innerHTML=`<div class="frame">${Array.from({length:10},(_,i)=>`<span class="cell"><i class="${i<n?'dot':''}"></i></span>`).join('')}</div><div class="pad">${[0,1,2,3,4,5,6,7,8,9,10].map(v=>`<button class="key" data-v="${v}">${v}</button>`).join('')}</div>`;
+   el.querySelectorAll('.key').forEach(b=>b.onclick=()=>{const v=+b.dataset.v;
+    if(A.answer(v,v===p)){b.classList.add('right');el.querySelectorAll('.key').forEach(x=>x.disabled=true);el.querySelectorAll('.cell i:not(.dot)').forEach((c,i)=>{c.className='add';c.style.animationDelay=i*.09+'s'});A.later(()=>A.step(round),900+p*90)}
+    else{b.classList.add('wrong');b.disabled=true}})};
+  round()}},
+{id:'memory',title:'Herz-Memory',sub:'Finde die Pärchen',icon:'🃏',color:'#8c6cf0',ft:false,total:()=>PAIRS().length,say:'Dreh zwei Karten um. Findest du zwei verliebte Zahlen?',
+ start(el,A){const cards=shuffle(PAIRS().flat());A.task('Memory-Paar');
+  el.innerHTML=`<div class="mem m${cards.length}">${cards.map(v=>`<button class="card" data-v="${v}"><span class="in"><span class="back"><svg viewBox="0 0 100 94"><path d="${HP}"/></svg></span><span class="front">${v}</span></span></button>`).join('')}</div>`;
+  let open=[],lock=false;
+  el.querySelectorAll('.card').forEach(c=>c.onclick=()=>{if(lock||c.classList.contains('up'))return;sfx('tap');c.classList.add('up');open.push(c);
+   if(open.length<2)return;lock=true;const[a,b]=open,va=+a.dataset.v,vb=+b.dataset.v,ok=va+vb===10;
+   A.later(()=>{A.answer(`${va} + ${vb}`,ok,'Memory-Paar');
+    if(ok){a.classList.add('match');b.classList.add('match');open=[];lock=false;A.solved();A.task('Memory-Paar')}
+    else A.later(()=>{a.classList.remove('up');b.classList.remove('up');open=[];lock=false},1000)},450)})}},
+{id:'party',title:'Pärchen-Party',sub:'Tippe zwei Zahlen, die 10 ergeben',icon:'🎈',color:'#21b89a',say:'Tippe zwei Zahlen an, die zusammen 10 ergeben.',
+ start(el,A){
+  const board=()=>{const nums=shuffle(shuffle(PAIRS()).slice(0,5).flat());A.task('Pärchen gesucht');let sel=null,left=nums.length;
+   el.innerHTML=`<div class="party">${nums.map((v,i)=>`<button class="bub" style="--h:${BUBC[i%BUBC.length]};--r:${rnd(14)-7}deg;--d:${(i%5)*.3}s" data-v="${v}">${v}</button>`).join('')}</div>`;
+   el.querySelectorAll('.bub').forEach(b=>b.onclick=()=>{if(b.classList.contains('gone'))return;
+    if(!sel){sel=b;b.classList.add('sel');sfx('tap');return}
+    if(sel===b){b.classList.remove('sel');sel=null;return}
+    const s0=sel,a=+s0.dataset.v,c=+b.dataset.v;sel=null;s0.classList.remove('sel');
+    if(A.answer(`${a} + ${c}`,a+c===10,'Pärchen gesucht')){s0.classList.add('gone');b.classList.add('gone');left-=2;A.solved();A.task('Pärchen gesucht');if(G&&!G.sess.done&&!left)A.later(board,700)}
+    else[s0,b].forEach(x=>{x.classList.add('shake');A.later(()=>x.classList.remove('shake'),480)})})};
+  board()}},
+{id:'check',title:'Stimmt das?',sub:'Verliebt oder nicht?',icon:'👍',color:'#4fb3e8',ft:true,say:'Sind die zwei Zahlen verliebt? Ergeben sie zusammen 10?',
+ start(el,A){const next=deck();
+  const round=()=>{const a=next(),yes=Math.random()<.5;let b=10-a;if(!yes){const o=[-2,-1,1,2].map(d=>b+d).filter(x=>x>=0&&x<=10);b=o[rnd(o.length)]}
+   A.task(`${a} + ${b}`);
+   el.innerHTML=`<div class="eq">${heart(a)}<b class="op">+</b>${heart(b,'#4fb3e8')}</div><p class="fb">&nbsp;</p><div class="yn"><button data-v="1">${heart('','#ff4f7b')}<span>Ja, verliebt!</span></button><button data-v="0"><svg class="hs" viewBox="0 0 100 94"><path d="${HP}" fill="#c3bbcf"/><path d="M52 16 42 40l14 12-10 26" stroke="#fff" stroke-width="7" fill="none" stroke-linejoin="round"/></svg><span>Nein</span></button></div>`;
+   el.querySelectorAll('.yn button').forEach(btn=>btn.onclick=()=>{const said=btn.dataset.v==='1',ok=said===(a+b===10);A.answer(said?'verliebt':'nicht verliebt',ok);
+    el.querySelectorAll('.yn button').forEach(x=>x.disabled=true);btn.classList.add(ok?'right':'shake');
+    const fb=el.querySelector('.fb');fb.textContent=`${a} + ${b} = ${a+b}`+(a+b===10?' – verliebt!':' – nicht verliebt');fb.className='fb '+(ok?'ok':'no');
+    A.later(()=>A.step(round,ok),ok?1300:2400)})};
+  round()}},
+{id:'raetsel',title:'Rechenrätsel',sub:'Welche Zahl fehlt?',icon:'✏️',color:'#ffc93c',dark:true,say:'Welche Zahl fehlt? Zusammen ergeben sie 10.',
+ start(el,A){const next=deck();
+  const round=()=>{const a=next(),p=10-a,f=rnd(3),bx='<span class="box">?</span>';
+   const eq=[`<span>${a}</span><span>+</span>${bx}<span>=</span><span>10</span>`,`${bx}<span>+</span><span>${a}</span><span>=</span><span>10</span>`,`<span>10</span><span>=</span><span>${a}</span><span>+</span>${bx}`][f];
+   A.task([`${a} + ? = 10`,`? + ${a} = 10`,`10 = ${a} + ?`][f]);
+   el.innerHTML=`<div class="sum">${eq}</div><div class="pad">${[0,1,2,3,4,5,6,7,8,9,10].map(v=>`<button class="key" data-v="${v}">${v}</button>`).join('')}</div>`;
+   el.querySelectorAll('.key').forEach(b=>b.onclick=()=>{const v=+b.dataset.v;
+    if(A.answer(v,v===p)){b.classList.add('right');el.querySelectorAll('.key').forEach(x=>x.disabled=true);const x=el.querySelector('.box');x.textContent=v;x.classList.add('ok');A.later(()=>A.step(round),1000)}
+    else{b.classList.add('wrong');b.disabled=true}})};
+  round()}},
+{id:'regen',title:'Herzregen',sub:'Fang die Partner-Herzen',icon:'🌧️',color:'#d9468f',neu:true,say:'Fang nur die Herzen mit der verliebten Zahl!',
+ start(el,A){
+  el.innerHTML=`<div class="rain"><div class="tgt"><span>Fang die Partner von</span><span class="tg"></span></div><div class="sky"></div></div>`;
+  const sky=el.querySelector('.sky'),tg=el.querySelector('.tg'),next=deck(),g=G;let target=0,since=0,drops=[],last=performance.now(),acc=0;
+  const setT=()=>{target=next();tg.innerHTML=heart(target);A.task(`Partner von ${target}`);const old=drops;drops=[];old.forEach(d=>{d.hit=true;d.el.classList.add('fade')});A.later(()=>old.forEach(d=>d.el.remove()),300)};
+  const spawn=()=>{const p=10-target,good=since>=2||Math.random()<.38;let v=p;if(!good){const o=POOL().filter(x=>x!==p);v=o[rnd(o.length)]}since=good?0:since+1;
+   const b=document.createElement('button');b.className='drop';b.innerHTML=heart(v,BUBC[rnd(BUBC.length)]);b.style.left=(10+rnd(Math.max(1,sky.clientWidth-140)))+'px';
+   const d={el:b,v,y:-130,sp:(sky.clientHeight+130)/(6.5+Math.random()*1.5)};b.style.transform=`translateY(${d.y}px)`;drops.push(d);sky.appendChild(b);
+   b.addEventListener('pointerdown',e=>{e.preventDefault();if(d.hit||!G)return;d.hit=true;drops=drops.filter(x=>x!==d);const ok=v===10-target;A.answer(v,ok);
+    b.classList.add(ok?'caught':'bad');A.later(()=>b.remove(),450);if(ok)A.step(setT)})};
+  const loop=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;acc+=dt;if(acc>1.2){acc=0;spawn()}const H=sky.clientHeight;
+   drops=drops.filter(d=>{d.y+=d.sp*dt;d.el.style.transform=`translateY(${d.y}px)`;if(d.y>H+10){d.el.remove();return false}return true});
+   if(G===g)g.raf=requestAnimationFrame(loop)};
+  setT();spawn();g.raf=requestAnimationFrame(loop)}}
+];
+
+/* ================= Start & Menü ================= */
+let duoI=0;setInterval(()=>{const P=[[3,7],[4,6],[2,8],[1,9],[5,5]];duoI=(duoI+1)%P.length;$('#nL').textContent=P[duoI][0];$('#nR').textContent=P[duoI][1]},2600);
+function renderPick(){$('#pickGrid').innerHTML=D.children.map(c=>`<button data-id="${esc(c.id)}"><span class="av">${esc(c.av)}</span><span>${esc(c.name)}</span></button>`).join('')}
+$('#pickBtn').onclick=()=>{renderPick();$('#pickModal').classList.add('on')};
+$('#pickGrid').onclick=e=>{const b=e.target.closest('button');if(!b)return;CH=D.children.find(c=>c.id===b.dataset.id);$('#pickAv').textContent=CH.av;$('#pickName').textContent=CH.name;$('#goBtn').disabled=false;$('#pickModal').classList.remove('on');sfx('tap');say('Hallo '+CH.name+'!')};
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.modal').classList.remove('on'));
+$('#goBtn').onclick=()=>{if(CH){renderMenu();show('menu')}};
+$('#switchBtn').onclick=()=>{CH=null;$('#pickAv').textContent='?';$('#pickName').textContent='Wer bist du? Tippe hier!';$('#goBtn').disabled=true;show('start')};
+function renderMenu(){$('#meAv').textContent=CH.av;$('#meHi').textContent='Hallo, '+CH.name+'!';
+  const tot=GAMES.reduce((s,g)=>s+(D.best[CH.id+'|'+g.id]||0),0);$('#meStars').textContent=`★ ${tot} von ${GAMES.length*3} Sternen`;
+  $('#tiles').innerHTML=GAMES.map((g,i)=>{const b=D.best[CH.id+'|'+g.id]||0;return `<button class="tile ${g.dark?'dk':''}" style="--c:${g.color}" data-i="${i}">${g.neu?'<span class="neu">NEU</span>':''}<span class="ic">${g.icon}</span><h3>${g.title}</h3><p>${g.sub}</p><span class="st">${[1,2,3].map(k=>`<svg viewBox="0 0 24 24" class="${k<=b?'on':''}">${STAR}</svg>`).join('')}</span></button>`}).join('')}
+$('#tiles').onclick=e=>{const t=e.target.closest('.tile');if(t)startGame(GAMES[+t.dataset.i])};
+$('#ver').textContent=VERSION;
+$('#gHome').onclick=()=>{stopGame();renderMenu();show('menu')};
+$('#gSay').onclick=()=>{if(G)say(G.def.say,true)};
+$('#toMenu').onclick=()=>{renderMenu();show('menu')};
+
+/* ================= Geheimer Zugang: Titel 2 Sekunden gedrückt halten ================= */
+let lp;const ttl=$('#title');
+ttl.addEventListener('pointerdown',()=>{clearTimeout(lp);lp=setTimeout(openPin,2000)});
+['pointerup','pointerleave','pointercancel'].forEach(ev=>ttl.addEventListener(ev,()=>clearTimeout(lp)));
+ttl.addEventListener('contextmenu',e=>e.preventDefault());
+let pin='';
+$('#ppad').innerHTML=[1,2,3,4,5,6,7,8,9,'✕',0,'⌫'].map(k=>`<button data-k="${k}">${k}</button>`).join('');
+function openPin(){pin='';dots();$('#pinModal').classList.add('on')}
+function dots(){document.querySelectorAll('#pdots i').forEach((d,i)=>d.classList.toggle('f',i<pin.length))}
+$('#ppad').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;
+  if(k==='✕'){$('#pinModal').classList.remove('on');return}
+  if(k==='⌫'){pin=pin.slice(0,-1);dots();return}
+  if(pin.length<4)pin+=k;dots();
+  if(pin.length===4){const p=pin;pin='x';
+    api('data',{pin:p}).then(j=>{TP=p;applyCfg(j);setNet(true);$('#pinModal').classList.remove('on');TT='ov';TS=new Date();renderT();show('teacher')})
+    .catch(err=>{const m=err.message;if(m==='noserver')toast('Der Online-Speicher ist noch nicht eingerichtet (siehe Anleitung).');else if(m==='gesperrt')toast('Zu viele falsche Versuche – bitte 10 Minuten warten.');else if(m!=='pin')toast('Keine Verbindung zum Online-Speicher.');
+      const d=$('#pdots');d.classList.add('shake');setTimeout(()=>{d.classList.remove('shake');pin='';dots()},450)})}};
+
+/* ================= Lehrerbereich ================= */
+let TF={from:null,to:null},TT='ov',TK=null;
+const inRange=s=>!(TF.from&&s.start<TF.from)&&!(TF.to&&s.start>TF.to);
+function agg(list){const r={n:list.length,done:0,tasks:0,att:0,err:0,first:0,ftTasks:0,time:0,last:0};
+  list.forEach(s=>{if(s.done)r.done++;r.tasks+=s.solved;r.att+=s.attempts;r.err+=s.errors;if(s.ft!==false){r.first+=s.first;r.ftTasks+=s.solved}r.time+=Math.max(0,s.end-s.start);r.last=Math.max(r.last,s.end)});return r}
+const pctN=(a,b)=>b?Math.round(a/b*100):0;
+const pct=(a,b)=>b?pctN(a,b)+' %':'–';
+function dur(ms){const s=Math.round(ms/1000);if(s<60)return s+' s';const m=Math.floor(s/60);if(m<60)return m+' min '+String(s%60).padStart(2,'0')+' s';return Math.floor(m/60)+' h '+(m%60)+' min'}
+const fD=t=>new Date(t).toLocaleDateString('de-AT',{day:'2-digit',month:'2-digit',year:'numeric'});
+const fT=t=>new Date(t).toLocaleTimeString('de-AT',{hour:'2-digit',minute:'2-digit'});
+const gName=s=>(GAMES.find(g=>g.id===s.game)||{}).title||s.title;
+const kpi=(v,l)=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`;
+const rq=(e,a)=>{const q=pctN(e,a);return `<div class="rq"><div class="bar"><i style="width:${q}%"></i></div><span>${a?q+' %':'–'}</span></div>`};
+
+function setRange(days){if(!days)TF={from:null,to:null};else{const f=new Date();f.setHours(0,0,0,0);f.setDate(f.getDate()-(days-1));TF={from:+f,to:null}}
+  $('#fFrom').value=TF.from?toISO(TF.from):'';$('#fTo').value='';document.querySelectorAll('#tFilter .chip').forEach(c=>c.classList.toggle('on',+c.dataset.r===days));renderT()}
+const toISO=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+document.querySelectorAll('#tFilter .chip').forEach(c=>c.onclick=()=>setRange(+c.dataset.r));
+$('#fFrom').onchange=$('#fTo').onchange=()=>{const f=$('#fFrom').value,t=$('#fTo').value;TF={from:f?+new Date(f+'T00:00:00'):null,to:t?+new Date(t+'T23:59:59'):null};document.querySelectorAll('#tFilter .chip').forEach(c=>c.classList.remove('on'));renderT()};
+function rangeText(){if(!TF.from&&!TF.to)return'Zeitraum: alle Daten';return'Zeitraum: '+(TF.from?fD(TF.from):'Beginn')+' bis '+(TF.to?fD(TF.to):'heute')}
+
+document.querySelectorAll('.ttabs button').forEach(b=>b.onclick=()=>{TT=b.dataset.tab;renderT()});
+$('#tClose').onclick=()=>{TP=null;D.sessions=[];show('start')};
+let TS=null;
+async function reloadT(){try{applyCfg(await api('data',{pin:TP}));TS=new Date();renderT();toast('Daten aktualisiert')}catch(e){toast('Aktualisieren fehlgeschlagen – Internet prüfen.')}}
+$('#tReload').onclick=reloadT;
+function renderT(){document.querySelectorAll('.ttabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===TT));$('#tFilter').style.display=TT==='set'?'none':'';
+  $('#tMain').innerHTML=TT==='ov'?tOv():TT==='kid'?tKid():tSet()}
+
+function tOv(){const ss=D.sessions.filter(inRange),T=agg(ss);
+  const rows=D.children.map(c=>({c,r:agg(ss.filter(s=>s.child===c.id))}));
+  return `<div class="kpis">${kpi(new Set(ss.map(s=>s.child)).size+' / '+D.children.length,'Kinder aktiv')}${kpi(T.n,'Spiele gestartet')}${kpi(T.tasks,'Aufgaben gelöst')}${kpi(T.att,'Versuche')}${kpi(T.err,'Fehlversuche')}${kpi(pct(T.err,T.att),'Fehlerquote')}${kpi(dur(T.time),'Lernzeit gesamt')}</div>
+  <div class="tactions"><button class="tbtn" data-act="pdfclass">Klassen-PDF herunterladen</button><button class="tbtn alt" data-act="reload">Daten aktualisieren</button><span class="hint" style="margin:0">Stand: ${TS?fT(TS)+' Uhr':'–'} · Daten aus dem Online-Speicher</span></div>
+  <div class="card2"><h3>Alle Kinder</h3><p class="hint">Tippe auf ein Kind für die Einzelauswertung. ${esc(rangeText())}</p><div class="scroll"><table><thead><tr><th>Kind</th><th class="n">Spiele</th><th class="n">Aufgaben</th><th class="n">Versuche</th><th class="n">Fehler</th><th>Fehlerquote</th><th class="n">Auf Anhieb richtig</th><th class="n">Lernzeit</th><th class="n">Zuletzt aktiv</th></tr></thead><tbody>
+  ${rows.map(({c,r})=>`<tr class="click" data-act="kid" data-id="${esc(c.id)}"><td>${esc(c.av)} ${esc(c.name)}</td>${r.n?`<td class="n">${r.n}</td><td class="n">${r.tasks}</td><td class="n">${r.att}</td><td class="n">${r.err}</td><td>${rq(r.err,r.att)}</td><td class="n">${pct(r.first,r.ftTasks)}</td><td class="n">${dur(r.time)}</td><td class="n">${fD(r.last)} ${fT(r.last)}</td>`:'<td colspan="8" class="muted">noch nicht gespielt</td>'}</tr>`).join('')}
+  </tbody></table></div></div>`}
+
+function kidData(id){const ss=D.sessions.filter(s=>s.child===id&&inRange(s)).sort((a,b)=>b.start-a.start);
+  const games=GAMES.map(g=>({g,r:agg(ss.filter(s=>s.game===g.id))})).filter(x=>x.r.n);
+  const e={};ss.forEach(s=>s.log.forEach(l=>{if(!l.ok){const k=l.task+'  →  '+l.given;e[k]=(e[k]||0)+1}}));
+  return{ss,T:agg(ss),games,errs:Object.entries(e).sort((a,b)=>b[1]-a[1]).slice(0,10)}}
+function tKid(){if(!D.children.some(c=>c.id===TK))TK=D.children[0]&&D.children[0].id;const c=D.children.find(c=>c.id===TK);if(!c)return'<p>Keine Kinder angelegt.</p>';
+  const{ss,T,games,errs}=kidData(c.id);
+  return `<div class="kidhead"><select id="kidSel" aria-label="Kind wählen">${D.children.map(k=>`<option value="${esc(k.id)}" ${k.id===c.id?'selected':''}>${esc(k.av)} ${esc(k.name)}</option>`).join('')}</select><button class="tbtn" data-act="pdfkid">PDF für ${esc(c.name)} herunterladen</button></div>
+  <div class="kpis">${kpi(T.n,'Spiele gestartet')}${kpi(T.done,'Spiele beendet')}${kpi(T.tasks,'Aufgaben gelöst')}${kpi(T.att,'Versuche')}${kpi(T.err,'Fehlversuche')}${kpi(pct(T.err,T.att),'Fehlerquote')}${kpi(pct(T.first,T.ftTasks),'auf Anhieb richtig')}${kpi(dur(T.time),'Lernzeit')}</div>
+  ${ss.length?`<div class="card2"><h3>Nach Spielen</h3><div class="scroll"><table><thead><tr><th>Spiel</th><th class="n">Gespielt</th><th class="n">Aufgaben</th><th class="n">Versuche</th><th class="n">Fehler</th><th>Fehlerquote</th><th class="n">Lernzeit</th><th class="n">Beste Sterne</th></tr></thead><tbody>
+  ${games.map(({g,r})=>`<tr><td>${g.icon} ${g.title}</td><td class="n">${r.n}</td><td class="n">${r.tasks}</td><td class="n">${r.att}</td><td class="n">${r.err}</td><td>${rq(r.err,r.att)}</td><td class="n">${dur(r.time)}</td><td class="n">${'★'.repeat(D.best[c.id+'|'+g.id]||0)||'–'}</td></tr>`).join('')}</tbody></table></div></div>
+  <div class="card2"><h3>Alle Spielrunden</h3><p class="hint">Tippe auf eine Zeile, um jede einzelne Antwort mit Bedenkzeit zu sehen.</p><div class="scroll"><table><thead><tr><th>Datum</th><th>Uhrzeit</th><th>Spiel</th><th class="n">Dauer</th><th class="n">Aufgaben</th><th class="n">Versuche</th><th class="n">Fehler</th><th class="n">Auf Anhieb</th><th>Status</th></tr></thead><tbody>
+  ${ss.map(s=>`<tr class="click" data-act="log"><td>${fD(s.start)}</td><td>${fT(s.start)}</td><td>${esc(gName(s))}</td><td class="n">${dur(s.end-s.start)}</td><td class="n">${s.solved} / ${s.total}</td><td class="n">${s.attempts}</td><td class="n">${s.errors}</td><td class="n">${s.ft===false?'–':s.first}</td><td><span class="status ${s.done?'':'ab'}">${s.done?'fertig':'abgebrochen'}</span></td></tr><tr hidden><td colspan="9"><div class="log">${s.log.map(l=>`<span class="${l.ok?'':'x'}">${esc(l.task)} → ${esc(l.given)} ${l.ok?'✓':'✗'} · ${(l.ms/1000).toFixed(1).replace('.',',')} s</span>`).join('')}</div></td></tr>`).join('')}</tbody></table></div></div>
+  <div class="card2"><h3>Häufigste Fehler</h3>${errs.length?`<table><thead><tr><th>Aufgabe → falsche Antwort</th><th class="n">Anzahl</th></tr></thead><tbody>${errs.map(([k,v])=>`<tr><td>${esc(k)}</td><td class="n">${v}</td></tr>`).join('')}</tbody></table>`:'<p class="muted">Keine Fehler – toll!</p>'}</div>`
+  :'<div class="card2"><p class="muted">In diesem Zeitraum hat '+esc(c.name)+' noch nicht gespielt.</p></div>'}`}
+
+const kidRow=c=>`<div class="krow" data-id="${esc(c.id)}"><select class="kav" aria-label="Bild">${EMO.concat(EMO.includes(c.av)?[]:[c.av]).map(e=>`<option ${e===c.av?'selected':''}>${esc(e)}</option>`).join('')}</select><input class="kname" value="${esc(c.name)}" maxlength="24" aria-label="Name"><button class="tbtn danger" data-act="delkid">Entfernen</button></div>`;
+function tSet(){const st=D.settings;
+  return `<div class="card2"><h3>Spiel-Einstellungen</h3><div class="form">
+  <label>Aufgaben pro Spiel <select data-set="n"><option value="5" ${st.n==5?'selected':''}>5</option><option value="10" ${st.n==10?'selected':''}>10</option></select></label>
+  <label class="chk"><input type="checkbox" data-set="zero" ${st.zero?'checked':''}> 0 und 10 als verliebtes Paar einbeziehen</label>
+  <label class="chk"><input type="checkbox" data-set="sound" ${st.sound?'checked':''}> Töne bei richtig / falsch</label>
+  <label class="chk"><input type="checkbox" data-set="voice" ${st.voice?'checked':''}> Aufgaben automatisch vorlesen</label></div></div>
+  <div class="card2"><h3>Kinder (Tiernamen)</h3><p class="hint">Namen und Bilder ändern, Kinder hinzufügen oder entfernen. Ergebnisse bleiben beim Umbenennen erhalten.</p><div id="kidList">${D.children.map(kidRow).join('')}</div>
+  <div class="tactions"><button class="tbtn alt" data-act="addkid">+ Kind hinzufügen</button><button class="tbtn" data-act="savekids">Liste speichern</button></div></div>
+  <div class="card2"><h3>PIN für den Lehrerbereich</h3><div class="form"><label>Neue PIN (4 Ziffern) <input id="newPin" inputmode="numeric" maxlength="4" autocomplete="off"></label><button class="tbtn" data-act="savepin">PIN speichern</button></div><p class="hint" style="margin-top:10px">Zugang: Auf dem Startbildschirm den Titel „Die verliebten Zahlen“ 2 Sekunden gedrückt halten.</p></div>
+  <div class="card2"><h3>Daten</h3><p class="hint">Alle Ergebnisse werden ausschließlich online in deiner Google-Tabelle (Blatt „Spielrunden“) gespeichert – nicht auf den iPads. Derzeit ${D.sessions.length} Spielrunden. Einstellungen und Kinderliste gelten für alle iPads.</p>
+  <div class="tactions"><button class="tbtn alt" data-act="reload">Daten aktualisieren</button><button class="tbtn danger" data-act="wipe">Alle Ergebnisse löschen</button></div></div>
+  <p class="hint">${VERSION}</p>`}
+
+$('#tMain').addEventListener('change',e=>{const t=e.target;
+  if(t.id==='kidSel'){TK=t.value;renderT();return}
+  const k=t.dataset.set;if(!k)return;D.settings[k]=t.type==='checkbox'?t.checked:+t.value;
+  api('save',{pin:TP,settings:{[k]:D.settings[k]}}).then(()=>toast('Gespeichert – gilt für alle iPads')).catch(()=>toast('Speichern fehlgeschlagen – Internet prüfen.'))});
+$('#tMain').addEventListener('click',async e=>{const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act;
+  if(a==='kid'){TK=t.dataset.id;TT='kid';renderT();window.scrollTo(0,0)}
+  else if(a==='log'){const n=t.nextElementSibling;n.hidden=!n.hidden}
+  else if(a==='pdfclass')makePDF(D.children.map(c=>c.id),'Klassenauswertung');
+  else if(a==='pdfkid'){const c=D.children.find(c=>c.id===TK);makePDF([TK],'Auswertung-'+c.name)}
+  else if(a==='reload')reloadT();
+  else if(a==='addkid'){$('#kidList').insertAdjacentHTML('beforeend',kidRow({id:'k'+uid(),name:'',av:EMO[rnd(EMO.length)]}));$('#kidList').lastElementChild.querySelector('input').focus()}
+  else if(a==='delkid')t.closest('.krow').remove();
+  else if(a==='savekids'){const list=[...document.querySelectorAll('#kidList .krow')].map(r=>({id:r.dataset.id,av:r.querySelector('.kav').value,name:r.querySelector('.kname').value.trim()})).filter(c=>c.name);
+    if(!list.length){toast('Mindestens ein Kind ist nötig.');return}try{await api('save',{pin:TP,children:list});D.children=list;renderT();toast('Kinderliste gespeichert – gilt für alle iPads')}catch(e){toast('Speichern fehlgeschlagen – Internet prüfen.')}}
+  else if(a==='savepin'){const p=$('#newPin').value.trim();if(!/^\d{4}$/.test(p)){toast('Die PIN muss genau 4 Ziffern haben.');return}try{await api('save',{pin:TP,newPin:p});TP=p;$('#newPin').value='';toast('Neue PIN gespeichert')}catch(e){toast('Speichern fehlgeschlagen – Internet prüfen.')}}
+  else if(a==='wipe'){if(await ask('Wirklich ALLE Ergebnisse aller Kinder im Online-Speicher löschen? Das kann nicht rückgängig gemacht werden.','Ja, löschen')){try{await api('wipe',{pin:TP});D.sessions=[];D.best={};renderT();toast('Alle Ergebnisse gelöscht')}catch(e){toast('Löschen fehlgeschlagen – Internet prüfen.')}}}
+});
+
+const stamp=()=>toISO(Date.now());
+
+/* PDF (jsPDF) */
+const P=s=>String(s).replace(/→/g,'->').replace(/[–—]/g,'-').replace(/[^\x20-\x7E\xA0-\xFF]/g,'').replace(/\s+/g,' ').trim();
+function makePDF(ids,fname){const J=window.jspdf;if(!J||!J.jsPDF){toast('PDF-Funktion nicht geladen – bitte Internetverbindung prüfen und Seite neu laden.');return}
+  const doc=new J.jsPDF({unit:'mm',format:'a4'}),W=210,rose=[255,79,123],ink=[43,35,64];let first=true;
+  const head=t=>{if(!first)doc.addPage();first=false;doc.setFillColor(...rose);doc.rect(0,0,W,24,'F');doc.setTextColor(255);doc.setFont('helvetica','bold');doc.setFontSize(17);doc.text(P(t),14,15);
+    doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text('Die verliebten Zahlen',W-14,11,{align:'right'});doc.text(P(rangeText()),W-14,17,{align:'right'});doc.setTextColor(...ink);return 34};
+  const tbl=(y,head,body,opt={})=>{doc.autoTable(Object.assign({startY:y,head:[head],body,theme:'striped',styles:{font:'helvetica',fontSize:9,cellPadding:2,textColor:ink},headStyles:{fillColor:ink,textColor:255},margin:{left:14,right:14}},opt));return doc.lastAutoTable.finalY+8};
+  const h3=(y,t)=>{if(y>262){doc.addPage();y=20}doc.setFont('helvetica','bold');doc.setFontSize(12);doc.text(P(t),14,y);doc.setFont('helvetica','normal');return y+3};
+  if(ids.length>1){let y=head('Klassenübersicht');const ss=D.sessions.filter(inRange);
+    y=tbl(y,['Kind','Spiele','Aufgaben','Versuche','Fehler','Fehlerquote','Auf Anhieb','Lernzeit','Zuletzt'],D.children.map(c=>{const r=agg(ss.filter(s=>s.child===c.id));return r.n?[P(c.name),r.n,r.tasks,r.att,r.err,pct(r.err,r.att),pct(r.first,r.ftTasks),dur(r.time),fD(r.last)]:[P(c.name),{content:'noch nicht gespielt',colSpan:8,styles:{textColor:[140,130,160],halign:'left'}}]}),{columnStyles:{1:{halign:'right'},2:{halign:'right'},3:{halign:'right'},4:{halign:'right'},5:{halign:'right'},6:{halign:'right'},7:{halign:'right'}}})}
+  const kids=ids.map(id=>D.children.find(c=>c.id===id)).filter(Boolean);
+  kids.forEach(c=>{const{ss,T,games,errs}=kidData(c.id);if(ids.length>1&&!ss.length)return;let y=head('Auswertung: '+c.name);
+    y=tbl(y,['Spiele','Beendet','Aufgaben','Versuche','Fehlversuche','Fehlerquote','Auf Anhieb','Lernzeit'],[[T.n,T.done,T.tasks,T.att,T.err,pct(T.err,T.att),pct(T.first,T.ftTasks),dur(T.time)]],{theme:'grid',headStyles:{fillColor:rose,textColor:255}});
+    if(!ss.length){doc.setFontSize(11);doc.text('Im gewählten Zeitraum noch nicht gespielt.',14,y);return}
+    y=h3(y,'Nach Spielen');y=tbl(y,['Spiel','Gespielt','Aufgaben','Versuche','Fehler','Fehlerquote','Lernzeit','Sterne'],games.map(({g,r})=>[g.title,r.n,r.tasks,r.att,r.err,pct(r.err,r.att),dur(r.time),(D.best[c.id+'|'+g.id]||0)+' / 3']));
+    y=h3(y,'Alle Spielrunden');y=tbl(y,['Datum','Uhrzeit','Spiel','Dauer','Aufgaben','Versuche','Fehler','Auf Anhieb','Status'],ss.map(s=>[fD(s.start),fT(s.start),P(gName(s)),dur(s.end-s.start),s.solved+' / '+s.total,s.attempts,s.errors,s.ft===false?'-':s.first,s.done?'fertig':'abgebrochen']));
+    if(errs.length){y=h3(y,'Häufigste Fehler');tbl(y,['Aufgabe -> falsche Antwort','Anzahl'],errs.map(([k,v])=>[P(k),v]),{columnStyles:{1:{halign:'right',cellWidth:24}}})}});
+  if(first){head('Auswertung');doc.text('Keine Daten vorhanden.',14,34)}
+  const n=doc.getNumberOfPages(),now=new Date();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFontSize(8);doc.setTextColor(140,130,160);doc.text(`Erstellt am ${fD(now)} um ${fT(now)} Uhr`,14,290);doc.text(`Seite ${i} von ${n}`,W-14,290,{align:'right'})}
+  doc.save(P(fname).replace(/[^\wÄÖÜäöüß-]+/g,'-')+'-'+stamp()+'.pdf');toast('PDF wird erstellt …')}
+
+if('speechSynthesis'in window)try{speechSynthesis.getVoices()}catch(e){}
+setNet(false);if(SERVER){$('#net').lastChild.textContent='Verbinde mit dem Online-Speicher …';loadConfig()}
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+</body>
+</html>
