@@ -343,7 +343,7 @@ const EMO=['🦁','🐯','🐻','🐼','🐨','🦊','🐰','🐱','🐶','🐭'
 /* ===== ONLINE-SPEICHER =====
    Hier die Web-App-Adresse des Google-Skripts eintragen (siehe ANLEITUNG). Beispiel:
    const SERVER='https://script.google.com/macros/s/AKfy.../exec';                       */
-const SERVER='';
+const SERVER='https://script.google.com/macros/s/AKfycbx4SVzfDGVD6eyaBd53Bu0iGjoEuaHg_gGdkvFjJsMCY0P7dgYD3AaFfheur68uWqUZ/exec';
 const defaults=()=>({children:ANIMALS.map((a,i)=>({id:'k'+(i+1),name:a[0],av:a[1]})),sessions:[],best:{},settings:{n:10,zero:false,sound:true,voice:true}});
 let D=defaults(),TP=null,NET=null;
 async function api(action,data={}){if(!SERVER)throw new Error('noserver');
