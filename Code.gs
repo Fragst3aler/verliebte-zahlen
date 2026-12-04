@@ -17,38 +17,50 @@ const DEFAULT_CHILDREN = [['Löwe','🦁'],['Tiger','🐯'],['Bär','🐻'],['Pa
   ['Pinguin','🐧'],['Eule','🦉'],['Elefant','🐘'],['Giraffe','🦒'],['Zebra','🦓'],['Schildkröte','🐢'],
   ['Igel','🦔'],['Delfin','🐬'],['Schmetterling','🦋'],['Biene','🐝'],['Marienkäfer','🐞']];
 
-function doGet() {
+function doGet(e) {
+  const p = (e && e.parameter) || {};
+  // Ausweichweg für ältere iPads (JSONP): Antwort als JavaScript-Aufruf
+  if (p.cb && /^vz[a-z0-9]{6,40}$/i.test(p.cb)) {
+    let res;
+    try { res = handle(JSON.parse(p.p || '{}')); } catch (x) { res = { ok: false, error: 'bad' }; }
+    const js = JSON.stringify(res).replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+    return ContentService.createTextOutput(p.cb + '(' + js + ');').setMimeType(ContentService.MimeType.JAVASCRIPT);
+  }
   return out({ ok: true, info: 'Der Online-Speicher für „Die verliebten Zahlen“ läuft.' });
 }
 
 function doPost(e) {
   let b;
   try { b = JSON.parse(e.postData.contents); } catch (x) { return out({ ok: false, error: 'bad' }); }
+  return out(handle(b));
+}
+
+function handle(b) {
   try {
-    switch (b.action) {
+    switch (b && b.action) {
       case 'config':
-        return out({ ok: true, children: getChildren(), settings: getSettings(), best: getBest(readRows()) });
+        return { ok: true, children: getChildren(), settings: getSettings(), best: getBest(readRows()) };
       case 'log':
         saveSession(b.session);
-        return out({ ok: true });
+        return { ok: true };
       case 'data': {
         checkPin(b.pin);
         const rows = readRows();
-        return out({ ok: true, children: getChildren(), settings: getSettings(), best: getBest(rows), sessions: rows.map(toSession) });
+        return { ok: true, children: getChildren(), settings: getSettings(), best: getBest(rows), sessions: rows.map(toSession) };
       }
       case 'save':
         checkPin(b.pin);
         saveConfig(b);
-        return out({ ok: true });
+        return { ok: true };
       case 'wipe':
         checkPin(b.pin);
         wipe();
-        return out({ ok: true });
+        return { ok: true };
       default:
-        return out({ ok: false, error: 'unknown' });
+        return { ok: false, error: 'unknown' };
     }
   } catch (err) {
-    return out({ ok: false, error: String(err && err.message || err) });
+    return { ok: false, error: String(err && err.message || err) };
   }
 }
 

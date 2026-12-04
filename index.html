@@ -118,7 +118,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid 
 .card{aspect-ratio:3/4;perspective:900px}
 .card .in{position:relative;display:block;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
 .card.up .in{transform:rotateY(180deg)}
-.card .back,.card .front{position:absolute;inset:0;border-radius:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center}
+.card .back,.card .front{position:absolute;top:0;right:0;bottom:0;left:0;border-radius:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center}
 .card .back{background:radial-gradient(circle,rgba(255,255,255,.18) 3px,transparent 4px) 0 0/22px 22px,var(--grape);box-shadow:0 6px 0 #6a4fcc}
 .card .back svg{width:42%;fill:rgba(255,255,255,.85)}
 .card .front{transform:rotateY(180deg);background:#fff;box-shadow:0 6px 0 var(--line);font:700 clamp(50px,7vw,78px) Fredoka,sans-serif;color:var(--rose)}
@@ -168,7 +168,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid 
 @keyframes fall{to{transform:translateY(115vh) rotate(260deg)}}
 
 /* Dialoge */
-.modal{position:fixed;inset:0;background:rgba(43,35,64,.45);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
+.modal{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(43,35,64,.45);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
 .modal.on{display:flex}
 .sheet{background:#fff;border-radius:30px;padding:26px;width:min(880px,100%);max-height:92dvh;overflow:auto;display:flex;flex-direction:column;gap:18px;align-items:center}
 .sheet h2{font-size:34px}
@@ -233,6 +233,19 @@ tr.click{cursor:pointer}tr.click:hover,tr.click:active{background:#fbf6fd}
 .krow .kav{font-size:24px!important;width:76px}
 .status{font-size:13px;padding:3px 8px;border-radius:8px;background:#e3faf3;color:#0f6b59;white-space:nowrap}
 .status.ab{background:#fff1d6;color:#8a5a00}
+@supports not (aspect-ratio:1){
+  .opt,.key{height:120px}.key{height:86px}
+  .cell{position:relative;height:0;padding-top:100%}.cell i{position:absolute;top:14%;left:14%;width:72%;height:72%}
+  .card{position:relative;height:0;padding-top:133%}.card .in{position:absolute;top:0;left:0}
+  .bub{height:140px}
+}
+@supports not (width:clamp(1px,1vw,2px)){
+  .hs{width:150px}.tgt .hs{width:92px}.yn .hs{width:88px}.drop{width:110px}.drop .hs{width:100%}
+  .opt{width:120px;font-size:50px}.key{width:86px;font-size:40px}.op{font-size:54px}.ten{font-size:84px}.sum{font-size:90px}
+  #title{font-size:56px}.tag{font-size:26px}.hi{font-size:30px}.mtitle{font-size:32px}.gbar h2{font-size:30px}.instr{font-size:22px}
+  .bigstars svg{width:100px}#dTitle{font-size:44px}#dText{font-size:24px}.bub{font-size:48px}.card .front{font-size:62px}
+  .agrid button{font-size:17px}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -340,7 +353,7 @@ tr.click{cursor:pointer}tr.click:hover,tr.click:active{background:#fbf6fd}
    In start(): A.task('Aufgabe') -> A.answer(gegeben, richtig) -> A.solved() bzw. A.step(nächsteRunde)
    Die Auswertung (Versuche, Fehler, Zeit) passiert dann automatisch.
    =================================================================== */
-const VERSION='Version 1.2 · Dezember 2026 · Klassenliste';
+const VERSION='Version 1.3 · Dezember 2026 · ältere iPads';
 /* KLASSENLISTE – fest hinterlegt (Bilder im Ordner „bilder“) */
 const KLASSE=['Meerschweinchen','Leopard','Luchs','Libelle','Maulwurf','Faultier','Salamander','Lemur','Nasenbär','Kobra','Dachs','Giraffe','Nashorn','Leguan','Dromedar','Löwe','Maus','Lama','Herr Reisner']
   .map((name,i)=>{const nr=String(i+1).padStart(2,'0');return{id:'c'+nr,name,img:'bilder/'+nr+'.png'}});
@@ -350,11 +363,24 @@ const KLASSE=['Meerschweinchen','Leopard','Luchs','Libelle','Maulwurf','Faultier
 const SERVER='https://script.google.com/macros/s/AKfycbx4SVzfDGVD6eyaBd53Bu0iGjoEuaHg_gGdkvFjJsMCY0P7dgYD3AaFfheur68uWqUZ/exec';
 const defaults=()=>({children:KLASSE,sessions:[],best:{},settings:{n:10,zero:false,sound:true,voice:true}});
 let D=defaults(),TP=null,NET=null;
-async function api(action,data={}){if(!SERVER)throw new Error('noserver');
-  const r=await fetch(SERVER,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({action},data)),redirect:'follow'});
-  let j;try{j=await r.json()}catch(e){throw new Error('net')}if(!j.ok)throw new Error(j.error||'Fehler');return j}
+/* Verbindung: zuerst fetch; ältere Safari-Versionen blockieren Googles Weiterleitung – dann Ausweichweg über <script> (JSONP) */
+let JSONP=!window.fetch,LASTERR='';
+function jsonp(payload){return new Promise((res,rej)=>{
+  if(payload.action==='log'&&payload.session){const s=Object.assign({},payload.session);s.log=(s.log||[]).slice();while(s.log.length&&encodeURIComponent(JSON.stringify(s)).length>6000)s.log.shift();payload=Object.assign({},payload,{session:s})}
+  const cb='vz'+uid(),el=document.createElement('script');let done=false;
+  const clean=()=>{done=true;clearTimeout(tm);try{delete window[cb]}catch(e){window[cb]=undefined}if(el.parentNode)el.parentNode.removeChild(el)};
+  const tm=setTimeout(()=>{if(!done){clean();rej(new Error('Zeitüberschreitung'))}},25000);
+  window[cb]=j=>{if(!done){clean();res(j)}};
+  el.onerror=()=>{if(!done){clean();rej(new Error('Skript-Laden fehlgeschlagen'))}};
+  el.src=SERVER+(SERVER.indexOf('?')<0?'?':'&')+'cb='+cb+'&p='+encodeURIComponent(JSON.stringify(payload));
+  document.head.appendChild(el)})}
+async function api(action,data={}){if(!SERVER)throw new Error('noserver');const payload=Object.assign({action},data);let j=null;
+  if(!JSONP){try{const r=await fetch(SERVER,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),redirect:'follow'});j=await r.json()}
+    catch(e){LASTERR=String(e&&e.message||e);if(navigator.onLine===false)throw new Error('net');JSONP=true}}
+  if(!j){try{j=await jsonp(payload)}catch(e){LASTERR=e.message;throw new Error('net')}}
+  if(!j||!j.ok)throw new Error(j&&j.error||'Fehler');LASTERR='';return j}
 function setNet(ok){NET=ok;const e=document.getElementById('net');if(!e)return;e.className='net '+(SERVER?(ok?'on':'off'):'off');
-  e.lastChild.textContent=!SERVER?'Online-Speicher noch nicht eingerichtet – Ergebnisse werden nicht gespeichert':ok?'Online verbunden – Ergebnisse werden gespeichert':'Keine Verbindung – Ergebnisse werden gesendet, sobald das Internet wieder da ist'}
+  e.lastChild.textContent=!SERVER?'Online-Speicher noch nicht eingerichtet – Ergebnisse werden nicht gespeichert':ok?'Online verbunden – Ergebnisse werden gespeichert'+(JSONP?' ·':''):'Keine Verbindung – Ergebnisse werden gesendet, sobald das Internet wieder da ist'+(LASTERR?' ('+LASTERR+')':'')}
 function applyCfg(j){Object.assign(D.settings,j.settings||{});if(j.best)D.best=j.best;if(j.sessions)D.sessions=j.sessions}
 async function loadConfig(){try{applyCfg(await api('config'));setNet(true)}catch(e){setNet(false);if(SERVER)setTimeout(loadConfig,20000)}}
 /* Spielrunden werden sofort online gesendet; nur bis zum erfolgreichen Senden im Arbeitsspeicher gehalten */
@@ -484,7 +510,7 @@ const GAMES=[
   const spawn=()=>{const p=10-target,good=since>=2||Math.random()<.38;let v=p;if(!good){const o=POOL().filter(x=>x!==p);v=o[rnd(o.length)]}since=good?0:since+1;
    const b=document.createElement('button');b.className='drop';b.innerHTML=heart(v,BUBC[rnd(BUBC.length)]);b.style.left=(10+rnd(Math.max(1,sky.clientWidth-140)))+'px';
    const d={el:b,v,y:-130,sp:(sky.clientHeight+130)/(6.5+Math.random()*1.5)};b.style.transform=`translateY(${d.y}px)`;drops.push(d);sky.appendChild(b);
-   b.addEventListener('pointerdown',e=>{e.preventDefault();if(d.hit||!G)return;d.hit=true;drops=drops.filter(x=>x!==d);const ok=v===10-target;A.answer(v,ok);
+   b.addEventListener(window.PointerEvent?'pointerdown':'touchstart',e=>{e.preventDefault();if(d.hit||!G)return;d.hit=true;drops=drops.filter(x=>x!==d);const ok=v===10-target;A.answer(v,ok);
     b.classList.add(ok?'caught':'bad');A.later(()=>b.remove(),450);if(ok)A.step(setT)})};
   const loop=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;acc+=dt;if(acc>1.2){acc=0;spawn()}const H=sky.clientHeight;
    drops=drops.filter(d=>{d.y+=d.sp*dt;d.el.style.transform=`translateY(${d.y}px)`;if(d.y>H+10){d.el.remove();return false}return true});
@@ -511,8 +537,8 @@ $('#toMenu').onclick=()=>{renderMenu();show('menu')};
 
 /* ================= Geheimer Zugang: Titel 2 Sekunden gedrückt halten ================= */
 let lp;const ttl=$('#title');
-ttl.addEventListener('pointerdown',()=>{clearTimeout(lp);lp=setTimeout(openPin,2000)});
-['pointerup','pointerleave','pointercancel'].forEach(ev=>ttl.addEventListener(ev,()=>clearTimeout(lp)));
+['pointerdown','touchstart','mousedown'].forEach(ev=>ttl.addEventListener(ev,()=>{clearTimeout(lp);lp=setTimeout(openPin,2000)}));
+['pointerup','pointerleave','pointercancel','touchend','touchcancel','mouseup','mouseleave'].forEach(ev=>ttl.addEventListener(ev,()=>clearTimeout(lp)));
 ttl.addEventListener('contextmenu',e=>e.preventDefault());
 let pin='';
 $('#ppad').innerHTML=[1,2,3,4,5,6,7,8,9,'✕',0,'⌫'].map(k=>`<button data-k="${k}">${k}</button>`).join('');
