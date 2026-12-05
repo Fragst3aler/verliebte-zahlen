@@ -46,6 +46,14 @@ Oder schick mir die Adresse, dann trage ich sie ein.
 2. Auf jedem iPad die Adresse in Safari öffnen, dann **Teilen → Zum Home-Bildschirm**.
 3. Am Startbildschirm der App steht unten **„Online verbunden“** mit einem grünen Punkt.
 
+## Drei Klassen und Zugänge
+- Die Kinder wählen am Startbildschirm zuerst ihre Klasse (1a, 1b, 1c), danach ihren Namen.
+- **Gesamtzugang:** Deine PIN (Start: 1234, bitte ändern). Damit siehst du alle Klassen und kannst sie oben umschalten.
+  Unter **Einstellungen → Zugänge** vergibst du für jede Klasse eine eigene PIN.
+- **Klassenzugang:** Mit der PIN einer Klasse sieht man nur diese Klasse. Man kann dort die Einstellungen und die eigene PIN ändern
+  und die Ergebnisse der eigenen Klasse löschen.
+- Jede PIN muss anders sein.
+
 ## Gut zu wissen
 - **Lehrerbereich:** den Titel „Die verliebten Zahlen“ 2 Sekunden gedrückt halten und die PIN eingeben.
   Nach 8 falschen Versuchen ist der Zugang 10 Minuten gesperrt.
