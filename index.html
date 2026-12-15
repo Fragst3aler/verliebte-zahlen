@@ -252,6 +252,89 @@ tr.click{cursor:pointer}tr.click:hover,tr.click:active{background:#fbf6fd}
   .bigstars svg{width:100px}#dTitle{font-size:44px}#dText{font-size:24px}.bub{font-size:48px}.card .front{font-size:62px}
   .agrid button{font-size:17px}
 }
+
+/* Menü-Bereiche */
+.cats{display:flex;flex-wrap:wrap;justify-content:center;padding:14px 16px 0;max-width:1240px;margin:0 auto}
+.cats button{display:flex;flex-direction:column;align-items:center;margin:6px;padding:12px 22px 10px;min-width:200px;border-radius:24px;background:#fff;box-shadow:0 6px 0 var(--line);font:600 24px Fredoka,sans-serif;color:var(--ink)}
+.cats button .ic{font-size:40px;line-height:1.1}
+.cats button small{font:500 16px Andika,sans-serif;color:var(--soft)}
+.cats button.on{background:var(--c);color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.2)}
+.cats button.on small{color:#fff}
+/* Kugeln */
+.sbox{position:relative}
+.strip{display:flex;align-items:center;padding:12px 14px;background:#fff;border:6px solid var(--ink);border-radius:24px}
+.strip .grp{display:flex}
+.strip .grp+.grp{margin-left:clamp(10px,2.4vw,26px);padding-left:clamp(10px,2.4vw,26px);border-left:4px dashed #ddd3e3}
+.ball{display:inline-block;position:relative;width:clamp(36px,6vw,60px);height:clamp(36px,6vw,60px);margin:3px;border-radius:50%;background:#f4eef6;box-shadow:inset 0 0 0 3px #e6dcea;vertical-align:middle;transition:opacity .3s}
+.ball.r{background:radial-gradient(circle at 35% 30%,#ffa3a0,#e8342f 60%,#b51f1a);box-shadow:none}
+.ball.g{background:radial-gradient(circle at 35% 30%,#a6f0ae,#2fb344 60%,#1c8a2f);box-shadow:none}
+.ball.x{opacity:.3}
+.ball.x::after{content:"";position:absolute;left:-8%;top:46%;width:116%;height:10%;background:var(--ink);border-radius:4px;transform:rotate(-40deg)}
+.rz{color:#e8342f}.gz{color:#1f9a36}
+.ziel{font:600 clamp(30px,4vw,40px) Fredoka,sans-serif}
+.ziel b{display:inline-block;min-width:1.5em;padding:0 .2em;margin-left:8px;border-radius:18px;background:var(--ink);color:#fff;text-align:center;font-size:1.4em}
+.eqline{font:700 clamp(48px,7vw,72px) Fredoka,sans-serif}
+.row3{display:flex;flex-wrap:wrap;justify-content:center;align-items:center}
+.row3>*{margin:6px 9px}
+.row3[hidden],.bewerten[hidden]{display:none}
+.bbtn{display:inline-flex;align-items:center;justify-content:center;min-height:76px;padding:0 24px;border-radius:24px;background:#fff;box-shadow:0 6px 0 var(--line);font:700 40px Fredoka,sans-serif;color:var(--ink)}
+.bbtn .ball{margin-left:10px}
+.bbtn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--line)}
+.bbtn.klein{min-height:54px;font:600 22px Fredoka,sans-serif}
+.bbtn:disabled{opacity:.4}
+.btn svg{width:30px;height:30px;fill:currentColor}
+.btn.ghost2{background:#fff;color:var(--ink);box-shadow:0 6px 0 var(--line)}
+.deckel{position:absolute;top:0;left:0;right:0;bottom:0;display:none;align-items:center;justify-content:center;border-radius:24px;background:repeating-linear-gradient(45deg,#4fb3e8 0 22px,#62bdec 22px 44px);color:#fff;font:700 64px Fredoka,sans-serif}
+.blitzbox.zu .deckel{display:flex}
+/* Zahlenhaus */
+.haus{width:min(400px,86vw)}
+.dach{display:block;width:100%;height:auto}
+.dach path{fill:var(--grape)}
+.dach text{font:700 46px Fredoka,sans-serif;fill:#fff}
+.stock{border:6px solid var(--ink);border-top:0;background:#fff;border-radius:0 0 18px 18px;overflow:hidden}
+.zeile{display:flex;border-top:4px solid #ddd3e3}
+.zeile:first-child{border-top:0}
+.zeile span{flex:1;display:flex;align-items:center;justify-content:center;height:clamp(62px,8vh,84px);font:700 clamp(38px,5vw,50px) Fredoka,sans-serif}
+.zeile span+span{border-left:4px solid #ddd3e3}
+.zeile.akt{background:#fff6d6}
+.zeile .box{min-width:1.3em;height:1.2em;border-width:4px;border-radius:14px}
+.leer{display:inline-block;width:1.1em;height:1em;border-radius:12px;background:#f4eef6}
+/* Lesen */
+.wd{font:700 clamp(64px,10vw,110px)/1.15 Andika,sans-serif;letter-spacing:.03em;text-align:center}
+.wd.klein{font-size:clamp(40px,6vw,60px);min-height:1.2em;margin:0}
+.anl{color:var(--rose)}
+.satz{font:700 clamp(38px,5.6vw,60px)/1.3 Andika,sans-serif;text-align:center;max-width:900px;padding:14px 26px;background:#fff;border-radius:26px;box-shadow:0 6px 0 var(--line)}
+.pic{font-size:clamp(100px,15vw,150px);line-height:1.1}
+.bildrow{display:flex;align-items:center}
+.bildrow .spk{margin-left:18px;background:var(--c);color:#fff;width:76px;height:76px}
+.bildrow .spk svg{width:40px;height:40px}
+.lopt{font-family:Andika,sans-serif;width:auto;min-width:clamp(120px,15vw,150px);padding:0 16px;aspect-ratio:auto;height:clamp(100px,13vw,130px)}
+.wopts{max-width:900px}
+.wopt{min-width:clamp(150px,20vw,210px);min-height:96px;padding:6px 26px;border-radius:26px;background:#fff;box-shadow:0 7px 0 var(--line);font:700 clamp(38px,5.4vw,54px) Andika,sans-serif;color:var(--ink)}
+.wopt:active{transform:translateY(5px);box-shadow:0 2px 0 var(--line)}
+.popt{font-size:clamp(64px,9vw,86px);line-height:1}
+.bigspk{display:flex;flex-direction:column;align-items:center;padding:18px 36px;border-radius:30px;background:var(--c);color:#fff;box-shadow:0 7px 0 rgba(0,0,0,.18);font:600 24px Fredoka,sans-serif}
+.bigspk svg{width:84px;height:84px;fill:currentColor}
+.bigspk:active{transform:translateY(5px)}
+.yn.eq2 button{min-width:240px;font-size:28px}
+.yic{font-size:64px;line-height:1.1}
+.slots{display:flex}
+.slt{display:flex;align-items:flex-end;justify-content:center;width:clamp(62px,9vw,88px);height:clamp(84px,11vw,110px);margin:0 5px;border-bottom:6px solid var(--ink);font:700 clamp(56px,8vw,80px)/1 Andika,sans-serif}
+.slt.ok{color:var(--grape)}
+.slots.fertig .slt{color:var(--mint-d);border-color:var(--mint);animation:pop .4s}
+.tiles2{display:flex;flex-wrap:wrap;justify-content:center;max-width:760px}
+.ltile{width:clamp(78px,10vw,100px);height:clamp(88px,11vw,110px);margin:7px;border-radius:22px;background:#fff8d9;box-shadow:0 6px 0 #ecd9a0;font:700 clamp(48px,6.5vw,64px) Andika,sans-serif;color:var(--ink)}
+.ltile.used{visibility:hidden}
+.blitzwort{position:relative;min-width:min(560px,86vw);padding:10px 30px;background:#fff;border-radius:28px;box-shadow:0 6px 0 var(--line);text-align:center}
+.blitzwort.zu .wd{visibility:hidden}
+.blitzwort.zu::after{content:"👀 ?";position:absolute;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;border-radius:28px;background:repeating-linear-gradient(45deg,#ffc93c 0 22px,#ffd45f 22px 44px);font:700 64px Fredoka,sans-serif;color:var(--ink)}
+@supports not (width:clamp(1px,1vw,2px)){
+  .ball{width:46px;height:46px}.eqline{font-size:60px}.ziel{font-size:34px}.zeile span{height:70px;font-size:44px}
+  .wd{font-size:86px}.wd.klein{font-size:50px}.satz{font-size:46px}.pic{font-size:120px}.wopt{min-width:170px;font-size:44px}
+  .lopt{min-width:130px;height:110px}.popt{font-size:74px}.slt{width:74px;height:96px;font-size:66px}.ltile{width:88px;height:96px;font-size:54px}
+}
+@media (orientation:landscape) and (min-width:800px){.g-haus{flex-direction:row;flex-wrap:wrap}.g-haus .haus{margin-right:44px;width:min(360px,40vw)}.g-haus .pad{grid-template-columns:repeat(4,auto)}}
+@media (max-width:700px){.ball{width:30px;height:30px;margin:2px}.cats button{min-width:150px;font-size:20px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -308,6 +391,7 @@ tr.click{cursor:pointer}tr.click:hover,tr.click:active{background:#fbf6fd}
     <button id="switchBtn" class="btn ghost small">Kind wechseln</button>
   </header>
   <h2 class="mtitle">Was möchtest du spielen?</h2>
+  <div id="cats" class="cats"></div>
   <div id="tiles" class="tiles"></div>
   <footer class="ver" id="ver"></footer>
 </section>
@@ -558,7 +642,7 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
   };
   var flush = /*#__PURE__*/function () {
     var _ref3 = _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime().mark(function _callee3() {
-      var _i, _arr, _arr$_i, id, body;
+      var _i, _Array$from, _Array$from$_i, id, body;
       return _regeneratorRuntime().wrap(function _callee3$(_context3) {
         while (1) switch (_context3.prev = _context3.next) {
           case 0:
@@ -570,13 +654,13 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
           case 2:
             flushing = true;
             _context3.prev = 3;
-            _i = 0, _arr = [].concat(Q);
+            _i = 0, _Array$from = Array.from(Q.entries());
           case 5:
-            if (!(_i < _arr.length)) {
+            if (!(_i < _Array$from.length)) {
               _context3.next = 13;
               break;
             }
-            _arr$_i = _arr[_i], id = _arr$_i[0], body = _arr$_i[1];
+            _Array$from$_i = _Array$from[_i], id = _Array$from$_i[0], body = _Array$from$_i[1];
             _context3.next = 9;
             return api('log', {
               session: JSON.parse(body)
@@ -816,7 +900,65 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
       _loop();
     }
   };
-  /* ================= DIE SPIELE ================= */
+  /* ===== Hilfen für die Rechen- und Lesespiele ===== */
+  /* Zahlentasten: richtige Zahl p; bei richtig wird ok(v) aufgerufen */
+  var onPad = function onPad(el, p, ok, no) {
+    el.querySelectorAll('.key').forEach(function (b) {
+      return b.onclick = function () {
+        var v = +b.dataset.v;
+        if (A.answer(v, v === p)) {
+          b.classList.add('right');
+          el.querySelectorAll('.key').forEach(function (x) {
+            return x.disabled = true;
+          });
+          ok(v);
+        } else {
+          b.classList.add('wrong');
+          b.disabled = true;
+          if (no) no(v);
+        }
+      };
+    });
+  };
+  /* Auswahlknöpfe (Text-Vergleich) */
+  var onPick = function onPick(el, sel, right, ok, no) {
+    el.querySelectorAll(sel).forEach(function (b) {
+      return b.onclick = function () {
+        var v = b.dataset.v;
+        if (A.answer(v, v === String(right))) {
+          b.classList.add('right');
+          el.querySelectorAll(sel).forEach(function (x) {
+            return x.disabled = true;
+          });
+          ok(b);
+        } else {
+          b.classList.add('wrong');
+          b.disabled = true;
+          if (no) no(b);
+        }
+      };
+    });
+  };
+  /* Schwerpunkt 8, 9, 10 – aber auch kleinere Zahlen und die Null */
+  /* Vorlesen ohne die laufende Anleitung abzubrechen (für Hör-Spiele) */
+  var sayAdd = function sayAdd(t) {
+    if (!('speechSynthesis' in window)) return;
+    try {
+      var u = new SpeechSynthesisUtterance(t);
+      u.lang = 'de-DE';
+      u.rate = .8;
+      var v = speechSynthesis.getVoices().find(function (v) {
+        return /^de/i.test(v.lang);
+      });
+      if (v) u.voice = v;
+      speechSynthesis.speak(u);
+    } catch (e) {}
+  };
+  var hear = function hear(t, first) {
+    if (first) A.later(function () {
+      return sayAdd(t);
+    }, 40);else say(t, true);
+  };
   var renderKl = function renderKl() {
     $('#klBtns').innerHTML = KNAMES.map(function (k) {
       return "<button data-k=\"" + k + "\" style=\"--c:" + KFARBE[k] + "\" class=\"" + (k === KK ? 'on' : '') + "\">" + k + "</button>";
@@ -846,11 +988,21 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
     $('#meAv').innerHTML = avImg(CH);
     $('#meHi').textContent = 'Hallo, ' + CH.name + '!';
     var tot = GAMES.reduce(function (s, g) {
-      return s + (D.best[CH.id + '|' + g.id] || 0);
+      return s + gst(g);
     }, 0);
     $('#meStars').textContent = "Klasse " + KK + " \xB7 \u2605 " + tot + " von " + GAMES.length * 3 + " Sternen";
+    $('#cats').innerHTML = CATS.map(function (c) {
+      var gs = GAMES.filter(function (g) {
+          return gcat(g) === c.k;
+        }),
+        st = gs.reduce(function (s, g) {
+          return s + gst(g);
+        }, 0);
+      return "<button data-c=\"" + c.k + "\" style=\"--c:" + c.c + "\" class=\"" + (c.k === MCAT ? 'on' : '') + "\"><span class=\"ic\">" + c.i + "</span><span class=\"ct\">" + c.t + "</span><small>\u2605 " + st + " / " + gs.length * 3 + "</small></button>";
+    }).join('');
     $('#tiles').innerHTML = GAMES.map(function (g, i) {
-      var b = D.best[CH.id + '|' + g.id] || 0;
+      if (gcat(g) !== MCAT) return '';
+      var b = gst(g);
       return "<button class=\"tile " + (g.dark ? 'dk' : '') + "\" style=\"--c:" + g.color + "\" data-i=\"" + i + "\">" + (g.neu ? '<span class="neu">NEU</span>' : '') + "<span class=\"ic\">" + g.icon + "</span><h3>" + g.title + "</h3><p>" + g.sub + "</p><span class=\"st\">" + [1, 2, 3].map(function (k) {
         return "<svg viewBox=\"0 0 24 24\" class=\"" + (k <= b ? 'on' : '') + "\">" + STAR + "</svg>";
       }).join('') + "</span></button>";
@@ -1266,7 +1418,7 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
      In start(): A.task('Aufgabe') -> A.answer(gegeben, richtig) -> A.solved() bzw. A.step(nächsteRunde)
      Die Auswertung (Versuche, Fehler, Zeit) passiert dann automatisch.
      =================================================================== */
-  var VERSION = 'Version 1.6 · Dezember 2026 · alte iPads';
+  var VERSION = 'Version 1.7 · Dezember 2026 · Rechnen & Lesen';
   /* KLASSENLISTEN – fest hinterlegt. Bilder: 1a im Ordner „bilder“, 1b in „bilder/1b“, 1c in „bilder/1c“ (01.png, 02.png …) */
   var KL = function KL(k, idp, dir, names) {
     return names.map(function (name, i) {
@@ -1445,8 +1597,296 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
       return id;
     }
   };
+  var deckOf = function deckOf(arr) {
+    var d = [],
+      last = null;
+    return function () {
+      if (!d.length) {
+        d = shuffle(arr);
+        if (d.length > 1 && d[0] === last) d.push(d.shift());
+      }
+      last = d.shift();
+      return last;
+    };
+  };
+  var pick = function pick(a) {
+    return a[rnd(a.length)];
+  };
+  var MINUS = '−';
+  var BALL = function BALL(c) {
+    return "<i class=\"ball " + (c || '') + "\"></i>";
+  };
+  /* Zehnerstreifen: 10 Plätze in zwei Fünfergruppen; cls = Liste mit 'r' (rot), 'g' (grün), 'r x' (weggenommen) oder '' (leer) */
+  var strip = function strip(cls) {
+    var c = [];
+    for (var i = 0; i < 10; i++) c.push(cls[i] || '');
+    return "<div class=\"strip\"><span class=\"grp\">" + c.slice(0, 5).map(BALL).join('') + "</span><span class=\"grp\">" + c.slice(5).map(BALL).join('') + "</span></div>";
+  };
+  var fill = function fill(r, g) {
+    var c = [];
+    for (var i = 0; i < r; i++) c.push('r');
+    for (var _i2 = 0; _i2 < g; _i2++) c.push('g');
+    return c;
+  };
+  var PAD = function PAD() {
+    return "<div class=\"pad\">" + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (v) {
+      return "<button class=\"key\" data-v=\"" + v + "\">" + v + "</button>";
+    }).join('') + "</div>";
+  };
+  var BIG = function BIG() {
+    return Math.random() < .75 ? pick([8, 9, 10]) : pick([5, 6, 7]);
+  };
+  var SPK = '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+
+  /* ===== Deutsch: Wortschatz =====
+     Buchstaben (österreichische Druckschrift): M A O L I S E R U N W
+     Ganzwörter: ich, mag, Papa, ist, will, bin, lesen, kann, reden, Opa, mein, meine, wünschen
+     Alle anderen Wörter bestehen nur aus den erarbeiteten Buchstaben. */
+  var BUCHST = ['M', 'A', 'O', 'L', 'I', 'S', 'E', 'R', 'U', 'N', 'W'];
+  var GANZ = ['ich', 'mag', 'Papa', 'ist', 'will', 'bin', 'lesen', 'kann', 'reden', 'Opa', 'mein', 'meine', 'wünschen'];
+  /* Bildwörter: w = Wort, e = Bild, x = ähnliche, falsche Wörter */
+  var BILD = [{
+    w: 'Oma',
+    e: '👵',
+    x: ['Opa', 'Ama']
+  }, {
+    w: 'Opa',
+    e: '👴',
+    x: ['Oma', 'Ola']
+  }, {
+    w: 'Mama',
+    e: '👩',
+    x: ['Nama', 'Mana']
+  }, {
+    w: 'Papa',
+    e: '👨',
+    x: ['Mama', 'Pipa']
+  }, {
+    w: 'Maus',
+    e: '🐭',
+    x: ['Mais', 'Laus']
+  }, {
+    w: 'Rose',
+    e: '🌹',
+    x: ['Rase', 'Nose']
+  }, {
+    w: 'Nase',
+    e: '👃',
+    x: ['Rase', 'Nuse']
+  }, {
+    w: 'Eis',
+    e: '🍦',
+    x: ['Ein', 'Ies']
+  }, {
+    w: 'Mais',
+    e: '🌽',
+    x: ['Maus', 'Reis']
+  }, {
+    w: 'Reis',
+    e: '🍚',
+    x: ['Rais', 'Eis']
+  }, {
+    w: 'Wal',
+    e: '🐳',
+    x: ['Wall', 'Wol']
+  }, {
+    w: 'Wurm',
+    e: '🐛',
+    x: ['Warm', 'Wum']
+  }, {
+    w: 'Sonne',
+    e: '☀️',
+    x: ['Sanne', 'Nonne']
+  }, {
+    w: 'Melone',
+    e: '🍉',
+    x: ['Malone', 'Molene']
+  }, {
+    w: 'Ameise',
+    e: '🐜',
+    x: ['Aneise', 'Ameile']
+  }, {
+    w: 'Insel',
+    e: '🏝️',
+    x: ['Imsel', 'Isnel']
+  }, {
+    w: 'Wasser',
+    e: '💧',
+    x: ['Wesser', 'Masser']
+  }, {
+    w: 'Arm',
+    e: '💪',
+    x: ['Ram', 'Am']
+  }, {
+    w: 'Welle',
+    e: '🌊',
+    x: ['Wolle', 'Nelle']
+  }, {
+    w: 'Lineal',
+    e: '📏',
+    x: ['Linael', 'Mineal']
+  }];
+  var BW = function BW(w) {
+    return BILD.find(function (b) {
+      return b.w === w;
+    });
+  };
+  var SILBC = ['m', 'l', 's', 'r', 'n', 'w'],
+    SILBV = ['a', 'e', 'i', 'o', 'u'];
+  var ECHT = ['Oma', 'Mama', 'Rose', 'Nase', 'Maus', 'Mais', 'Reis', 'Eis', 'Wal', 'Wurm', 'Sonne', 'Melone', 'Ameise', 'Insel', 'Wasser', 'Arm', 'Welle', 'Lineal', 'Esel', 'Rasen', 'Wiese', 'Mauer', 'Nuss', 'Salami', 'Seil', 'Mann', 'Wolle', 'Laus', 'Eimer', 'Lama', 'Riese', 'malen', 'rennen', 'wir', 'nein', 'alle', 'nur', 'warm', 'Papa', 'Opa', 'ich', 'mag', 'ist', 'will', 'bin', 'lesen', 'kann', 'reden', 'mein', 'meine'];
+  var QUATSCH = ['Mulo', 'Lomu', 'Rasi', 'Wemo', 'Nalu', 'Ruma', 'Simo', 'Lerum', 'Wonsa', 'Nirom', 'Osem', 'Elmu', 'Remu', 'Losan', 'Minul', 'Wurel', 'Sonul', 'Amul', 'Ilom', 'Monsel', 'Waril', 'Lesom', 'Rimal', 'Sulam', 'Wonim', 'Esul', 'Omril', 'Nesim', 'Ruse', 'Masu', 'Lonu', 'Uma', 'Nasu', 'Wamo', 'Isel', 'Mesa', 'Rulo'];
+  var BLITZ = {
+    ich: ['ist', 'im', 'sich'],
+    mag: ['mal', 'Mama', 'man'],
+    Papa: ['Opa', 'Mama', 'Pupa'],
+    ist: ['ich', 'isst', 'in'],
+    will: ['wir', 'wild', 'Wal'],
+    bin: ['ein', 'bis', 'in'],
+    lesen: ['reden', 'lese', 'Rasen'],
+    kann: ['Mann', 'an', 'Kanne'],
+    reden: ['lesen', 'rede', 'Regen'],
+    Opa: ['Oma', 'Papa', 'Ofa'],
+    mein: ['meine', 'nein', 'mag'],
+    meine: ['mein', 'Miene', 'deine'],
+    wünschen: ['waschen', 'wünsche', 'winken']
+  };
+  /* Sätze zum Bild: s = Satz, b = passendes Bildwort */
+  var SATZBILD = [{
+    s: 'Ich mag Eis.',
+    b: 'Eis'
+  }, {
+    s: 'Papa will Reis.',
+    b: 'Reis'
+  }, {
+    s: 'Opa mag Mais.',
+    b: 'Mais'
+  }, {
+    s: 'Ich will Melone.',
+    b: 'Melone'
+  }, {
+    s: 'Oma mag Rosen.',
+    b: 'Rose'
+  }, {
+    s: 'Mama will Wasser.',
+    b: 'Wasser'
+  }, {
+    s: 'Ich bin eine Maus.',
+    b: 'Maus'
+  }, {
+    s: 'Ich bin ein Wal.',
+    b: 'Wal'
+  }, {
+    s: 'Ich bin eine Ameise.',
+    b: 'Ameise'
+  }, {
+    s: 'Ich bin ein Wurm.',
+    b: 'Wurm'
+  }, {
+    s: 'Papa will eine Insel.',
+    b: 'Insel'
+  }, {
+    s: 'Ich mag meine Oma.',
+    b: 'Oma'
+  }, {
+    s: 'Ich mag meinen Opa.',
+    b: 'Opa'
+  }, {
+    s: 'Meine Mama will reden.',
+    b: 'Mama'
+  }, {
+    s: 'Papa will lesen.',
+    b: 'Papa'
+  }, {
+    s: 'Opa will lesen.',
+    b: 'Opa'
+  }, {
+    s: 'Wir wünschen Sonne.',
+    b: 'Sonne'
+  }, {
+    s: 'Wir wünschen Eis.',
+    b: 'Eis'
+  }, {
+    s: 'Mein Wal kann reden.',
+    b: 'Wal'
+  }, {
+    s: 'Meine Maus mag Mais.',
+    b: 'Maus'
+  }];
+  /* Stimmt der Satz? j = ja/nein */
+  var SAETZE = [{
+    s: 'Ein Wal ist im Wasser.',
+    j: 1
+  }, {
+    s: 'Mama kann reden.',
+    j: 1
+  }, {
+    s: 'Opa kann lesen.',
+    j: 1
+  }, {
+    s: 'Sonne ist warm.',
+    j: 1
+  }, {
+    s: 'Ein Wurm ist im Rasen.',
+    j: 1
+  }, {
+    s: 'Papa ist ein Mann.',
+    j: 1
+  }, {
+    s: 'Opa ist ein Mann.',
+    j: 1
+  }, {
+    s: 'Ein Wal ist im Meer.',
+    j: 1
+  }, {
+    s: 'Eine Maus mag Mais.',
+    j: 1
+  }, {
+    s: 'Ich kann lesen.',
+    j: 1
+  }, {
+    s: 'Ein Wal kann reden.',
+    j: 0
+  }, {
+    s: 'Eis ist warm.',
+    j: 0
+  }, {
+    s: 'Eine Maus kann lesen.',
+    j: 0
+  }, {
+    s: 'Ein Wurm kann malen.',
+    j: 0
+  }, {
+    s: 'Eine Rose kann rennen.',
+    j: 0
+  }, {
+    s: 'Eine Ameise ist ein Riese.',
+    j: 0
+  }, {
+    s: 'Papa ist eine Maus.',
+    j: 0
+  }, {
+    s: 'Oma ist ein Wal.',
+    j: 0
+  }, {
+    s: 'Ein Arm kann lesen.',
+    j: 0
+  }, {
+    s: 'Eine Melone kann reden.',
+    j: 0
+  }, {
+    s: 'Ein Esel kann lesen.',
+    j: 0
+  }, {
+    s: 'Ein Lineal kann rennen.',
+    j: 0
+  }];
+  /* Lies laut vor: steigend schwerer – Silben, Quatschwörter, Wörter, Sätze */
+  var VORLESE = [['ma', 'lo', 'si', 'ru', 'ne', 'wa', 'mi', 'le', 'nu', 'so', 're', 'wo'], ['Malu', 'Simo', 'Lomu', 'Nero', 'Ruma', 'Wela', 'Sumi', 'Lamo'], ['Oma', 'Maus', 'Rose', 'Esel', 'Wal', 'Insel', 'Sonne', 'Lineal', 'Ameise', 'Melone', 'Wasser', 'Mauer'], ['Ich mag Eis.', 'Opa will lesen.', 'Papa kann reden.', 'Ich bin eine Maus.', 'Mein Wal ist im Wasser.', 'Ich mag meine Oma.', 'Wir wünschen Sonne.', 'Meine Mama will Reis.']];
+
+  /* ================= DIE SPIELE ================= */
   var GAMES = [{
     id: 'partner',
+    cat: 'z',
     title: 'Herzpartner',
     sub: 'Finde die verliebte Zahl',
     icon: '💞',
@@ -1460,7 +1900,7 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
         A.task(n + " + ? = 10");
         var o = new Set([p]);
         while (o.size < 4) o.add(rnd(11));
-        el.innerHTML = "<div class=\"eq\">" + heart(n) + "<b class=\"op\">+</b><div class=\"slot\">" + heart('?', '#ffd3de', 'q') + "</div><b class=\"op\">=</b><div class=\"ten\">10</div></div><div class=\"opts\">" + shuffle([].concat(o)).map(function (v) {
+        el.innerHTML = "<div class=\"eq\">" + heart(n) + "<b class=\"op\">+</b><div class=\"slot\">" + heart('?', '#ffd3de', 'q') + "</div><b class=\"op\">=</b><div class=\"ten\">10</div></div><div class=\"opts\">" + shuffle(Array.from(o)).map(function (v) {
           return "<button class=\"opt\" data-v=\"" + v + "\">" + v + "</button>";
         }).join('') + "</div>";
         el.querySelectorAll('.opt').forEach(function (b) {
@@ -1487,6 +1927,7 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
     }
   }, {
     id: 'feld',
+    cat: 'z',
     title: 'Zehnerfeld',
     sub: 'Wie viele fehlen bis 10?',
     icon: '🔴',
@@ -1531,6 +1972,7 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
     }
   }, {
     id: 'memory',
+    cat: 'z',
     title: 'Herz-Memory',
     sub: 'Finde die Pärchen',
     icon: '🃏',
@@ -1583,6 +2025,7 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
     }
   }, {
     id: 'party',
+    cat: 'z',
     title: 'Pärchen-Party',
     sub: 'Tippe zwei Zahlen, die 10 ergeben',
     icon: '🎈',
@@ -1636,6 +2079,7 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
     }
   }, {
     id: 'check',
+    cat: 'z',
     title: 'Stimmt das?',
     sub: 'Verliebt oder nicht?',
     icon: '👍',
@@ -1680,6 +2124,7 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
     }
   }, {
     id: 'raetsel',
+    cat: 'z',
     title: 'Rechenrätsel',
     sub: 'Welche Zahl fehlt?',
     icon: '✏️',
@@ -1723,11 +2168,11 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
     }
   }, {
     id: 'regen',
+    cat: 'z',
     title: 'Herzregen',
     sub: 'Fang die Partner-Herzen',
     icon: '🌧️',
     color: '#d9468f',
-    neu: true,
     say: 'Fang nur die Herzen mit der verliebten Zahl!',
     start(el, A) {
       el.innerHTML = "<div class=\"rain\"><div class=\"tgt\"><span>Fang die Partner von</span><span class=\"tg\"></span></div><div class=\"sky\"></div></div>";
@@ -1820,6 +2265,762 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
       spawn();
       g.raf = requestAnimationFrame(_loop2);
     }
+  }, /* ---------- RECHNEN BIS 10 ---------- */
+  {
+    id: 'ergaenzen',
+    cat: 'r',
+    title: 'Kugeln ergänzen',
+    sub: 'Mach 8, 9 oder 10 voll',
+    icon: '🟢',
+    color: '#2fb344',
+    neu: true,
+    say: 'Lege grüne Kugeln dazu, bis es genau stimmt. Dann tippe auf Fertig.',
+    start(el, A) {
+      var lastK = '';
+      var _round5 = function round() {
+        var T, r;
+        do {
+          T = pick([8, 9, 10]);
+          r = Math.random() < .12 ? pick([0, T]) : 1 + rnd(T - 1);
+        } while (T + '|' + r === lastK);
+        lastK = T + '|' + r;
+        var g = 0;
+        A.task(r + " + ? = " + T);
+        el.innerHTML = "<div class=\"ziel\">Mach <b>" + T + "</b></div><div class=\"sbox\"></div><div class=\"eqline\"></div><div class=\"row3\"><button class=\"bbtn\" data-a=\"add\" aria-label=\"gr\xFCne Kugel dazu\">+ " + BALL('g') + "</button><button class=\"bbtn\" data-a=\"del\" aria-label=\"gr\xFCne Kugel weg\">" + MINUS + " " + BALL('g') + "</button><button class=\"btn\" data-a=\"ok\">Fertig \u2713</button></div><p class=\"fb\">&nbsp;</p>";
+        var sb = el.querySelector('.sbox'),
+          eq = el.querySelector('.eqline'),
+          fb = el.querySelector('.fb');
+        var draw = function draw() {
+          sb.innerHTML = strip(fill(r, g));
+          eq.innerHTML = "<span class=\"rz\">" + r + "</span> + <span class=\"gz\">" + g + "</span>";
+        };
+        draw();
+        el.querySelector('.row3').onclick = function (e) {
+          var b = e.target.closest('button');
+          if (!b || b.disabled) return;
+          var a = b.dataset.a;
+          if (a === 'add') {
+            if (r + g < 10) {
+              g++;
+              sfx('tap');
+              draw();
+            }
+          } else if (a === 'del') {
+            if (g > 0) {
+              g--;
+              sfx('tap');
+              draw();
+            }
+          } else {
+            var ok = r + g === T;
+            A.answer(g, ok);
+            if (ok) {
+              el.querySelectorAll('.row3 button').forEach(function (x) {
+                return x.disabled = true;
+              });
+              eq.innerHTML = "<span class=\"rz\">" + r + "</span> + <span class=\"gz\">" + g + "</span> = <b>" + T + "</b>";
+              fb.textContent = g === 0 ? 'Super – 0 dazu, es war schon voll!' : 'Richtig!';
+              fb.className = 'fb ok';
+              A.later(function () {
+                return A.step(_round5);
+              }, 1500);
+            } else {
+              fb.textContent = r + g < T ? "Noch zu wenig \u2013 du brauchst " + T + " Kugeln." : "Zu viele \u2013 du brauchst nur " + T + " Kugeln.";
+              fb.className = 'fb no';
+              sb.classList.add('shake');
+              A.later(function () {
+                return sb.classList.remove('shake');
+              }, 480);
+            }
+          }
+        };
+      };
+      _round5();
+    }
+  }, {
+    id: 'blitz',
+    cat: 'r',
+    title: 'Blitzblick',
+    sub: 'Wie viele Kugeln? Schnell!',
+    icon: '⚡',
+    color: '#e8342f',
+    neu: true,
+    say: 'Schau genau! Die Kugeln sind nur kurz zu sehen. Wie viele sind es?',
+    start(el, A) {
+      var next = deckOf([0, 3, 4, 5, 6, 7, 8, 8, 9, 9, 10, 10]);
+      var _round6 = function round() {
+        var n = next(),
+          c = [];
+        for (var i = 0; i < 10; i++) c.push(i < 5 ? i < Math.min(n, 5) ? 'r' : '' : i - 5 < n - 5 ? 'g' : '');
+        A.task("Blitzblick " + n);
+        el.innerHTML = "<div class=\"sbox blitzbox\">" + strip(c) + "<span class=\"deckel\">?</span></div><button class=\"bbtn klein\" data-a=\"peek\">\uD83D\uDC40 Nochmal kurz zeigen</button>" + PAD();
+        var sb = el.querySelector('.sbox'),
+          flash = function flash(ms) {
+            sb.classList.remove('zu');
+            A.later(function () {
+              return sb.classList.add('zu');
+            }, ms);
+          };
+        flash(1800);
+        el.querySelector('[data-a=peek]').onclick = function () {
+          sfx('tap');
+          flash(1000);
+        };
+        onPad(el, n, function () {
+          sb.classList.remove('zu');
+          el.querySelector('[data-a=peek]').disabled = true;
+          A.later(function () {
+            return A.step(_round6);
+          }, 1300);
+        }, function () {
+          return flash(1200);
+        });
+      };
+      _round6();
+    }
+  }, {
+    id: 'haus',
+    cat: 'r',
+    title: 'Zahlenhaus',
+    sub: 'Wer wohnt im Haus von 8, 9, 10?',
+    icon: '🏠',
+    color: '#8c6cf0',
+    neu: true,
+    say: 'Im Zahlenhaus ergeben beide Zahlen in jedem Stockwerk zusammen die Dachzahl. Welche Zahl fehlt?',
+    start(el, A) {
+      var rows = [],
+        cur = 0,
+        T = 0;
+      var house = function house() {
+        var t;
+        do {
+          t = pick([8, 9, 10]);
+        } while (t === T);
+        T = t;
+        var all = [];
+        for (var i = 0; i <= T; i++) all.push(i);
+        var a = shuffle(all).slice(0, 4);
+        if (Math.random() < .45 && a.indexOf(0) < 0 && a.indexOf(T) < 0) a[0] = pick([0, T]);
+        rows = a.sort(function (x, y) {
+          return x - y;
+        }).map(function (v) {
+          return {
+            a: v,
+            b: T - v,
+            m: rnd(2)
+          };
+        });
+        cur = 0;
+        _draw();
+      };
+      var cell = function cell(r, i, side) {
+        var v = side ? r.b : r.a;
+        return i > cur || i === cur && r.m === side ? i === cur && r.m === side ? '<b class="box">?</b>' : r.m === side ? '<b class="leer"></b>' : v : v;
+      };
+      var _draw = function draw() {
+        var r = rows[cur];
+        A.task(r.m ? T + ": " + r.a + " + ?" : T + ": ? + " + r.b);
+        el.innerHTML = "<div class=\"haus\"><svg class=\"dach\" viewBox=\"0 0 220 90\"><path d=\"M110 6 214 84H6z\"/><text x=\"110\" y=\"62\" text-anchor=\"middle\">" + T + "</text></svg><div class=\"stock\">" + rows.map(function (r, i) {
+          return "<div class=\"zeile " + (i === cur ? 'akt' : '') + "\"><span>" + cell(r, i, 0) + "</span><span>" + cell(r, i, 1) + "</span></div>";
+        }).join('') + "</div></div>" + PAD();
+        var p = r.m ? r.b : r.a;
+        onPad(el, p, function () {
+          var x = el.querySelector('.box');
+          x.textContent = p;
+          x.classList.add('ok');
+          A.later(function () {
+            return A.step(function () {
+              cur++;
+              if (cur >= rows.length) house();else _draw();
+            });
+          }, 900);
+        });
+      };
+      house();
+    }
+  }, {
+    id: 'plus',
+    cat: 'r',
+    title: 'Plus mit Kugeln',
+    sub: 'Rot und Grün zusammen',
+    icon: '➕',
+    color: '#21b89a',
+    neu: true,
+    say: 'Wie viele Kugeln sind es zusammen?',
+    start(el, A) {
+      var lastK = '';
+      var _round7 = function round() {
+        var a, b;
+        do {
+          var s = Math.random() < .65 ? pick([8, 9, 10]) : rnd(8);
+          a = rnd(s + 1);
+          b = s - a;
+        } while (a + '+' + b === lastK);
+        lastK = a + '+' + b;
+        A.task(a + " + " + b);
+        el.innerHTML = "<div class=\"sbox\">" + strip(fill(a, b)) + "</div><div class=\"sum\"><span class=\"rz\">" + a + "</span><span>+</span><span class=\"gz\">" + b + "</span><span>=</span><span class=\"box\">?</span></div>" + PAD();
+        onPad(el, a + b, function (v) {
+          var x = el.querySelector('.box');
+          x.textContent = v;
+          x.classList.add('ok');
+          A.later(function () {
+            return A.step(_round7);
+          }, 1100);
+        });
+      };
+      _round7();
+    }
+  }, {
+    id: 'minus',
+    cat: 'r',
+    title: 'Minus mit Kugeln',
+    sub: 'Kugeln rollen weg',
+    icon: '➖',
+    color: '#ff8a3d',
+    neu: true,
+    say: 'Einige Kugeln werden weggenommen. Wie viele bleiben übrig?',
+    start(el, A) {
+      var lastK = '';
+      var _round8 = function round() {
+        var a, b;
+        do {
+          a = BIG();
+          b = Math.random() < .12 ? pick([0, a]) : 1 + rnd(a - 1);
+        } while (a + '-' + b === lastK);
+        lastK = a + '-' + b;
+        A.task(a + " " + MINUS + " " + b);
+        el.innerHTML = "<div class=\"sbox\">" + strip(fill(a, 0)) + "</div><div class=\"sum\"><span class=\"rz\">" + a + "</span><span>" + MINUS + "</span><span>" + b + "</span><span>=</span><span class=\"box\">?</span></div>" + PAD();
+        A.later(function () {
+          var bs = el.querySelectorAll('.sbox .ball');
+          var _loop3 = function _loop3() {
+            var x = bs[i];
+            A.later(function () {
+              return x.classList.add('x');
+            }, (i - (a - b)) * 160);
+          };
+          for (var i = a - b; i < a; i++) {
+            _loop3();
+          }
+        }, 600);
+        onPad(el, a - b, function (v) {
+          var x = el.querySelector('.box');
+          x.textContent = v;
+          x.classList.add('ok');
+          A.later(function () {
+            return A.step(_round8);
+          }, 1100);
+        });
+      };
+      _round8();
+    }
+  }, {
+    id: 'zeichen',
+    cat: 'r',
+    title: 'Plus oder Minus?',
+    sub: 'Welches Zeichen passt?',
+    icon: '❓',
+    color: '#4fb3e8',
+    neu: true,
+    say: 'Welches Rechenzeichen passt? Plus oder Minus?',
+    start(el, A) {
+      var lastK = '';
+      var _round9 = function round() {
+        var a, b, op, c;
+        do {
+          op = Math.random() < .5 ? '+' : MINUS;
+          if (op === '+') {
+            c = BIG();
+            b = Math.random() < .1 ? 0 : 1 + rnd(c);
+            a = c - b;
+          } else {
+            a = BIG();
+            b = Math.random() < .1 ? 0 : 1 + rnd(a);
+            c = a - b;
+          }
+        } while (a + op + b === lastK);
+        lastK = a + op + b;
+        A.task(a + " ? " + b + " = " + c);
+        el.innerHTML = "<div class=\"sum\"><span>" + a + "</span><span class=\"box\">?</span><span>" + b + "</span><span>=</span><span>" + c + "</span></div><div class=\"opts\"><button class=\"opt\" data-v=\"+\">+</button><button class=\"opt\" data-v=\"" + MINUS + "\">" + MINUS + "</button></div><p class=\"fb\">&nbsp;</p>";
+        el.querySelectorAll('.opt').forEach(function (btn) {
+          return btn.onclick = function () {
+            var v = btn.dataset.v,
+              ok = v === op || b === 0;
+            if (A.answer(v, ok)) {
+              btn.classList.add('right');
+              el.querySelectorAll('.opt').forEach(function (x) {
+                return x.disabled = true;
+              });
+              var x = el.querySelector('.box');
+              x.textContent = v;
+              x.classList.add('ok');
+              var fb = el.querySelector('.fb');
+              if (b === 0) {
+                fb.textContent = 'Mit 0 stimmt Plus und Minus!';
+                fb.className = 'fb ok';
+              }
+              A.later(function () {
+                return A.step(_round9);
+              }, b === 0 ? 2000 : 1100);
+            } else {
+              btn.classList.add('wrong');
+              btn.disabled = true;
+            }
+          };
+        });
+      };
+      _round9();
+    }
+  }, {
+    id: 'profi',
+    cat: 'r',
+    title: 'Rechenprofi',
+    sub: 'Plus, Minus, Lücken – gemischt',
+    icon: '🏆',
+    color: '#ffc93c',
+    dark: true,
+    neu: true,
+    say: 'Welche Zahl fehlt? Pass auf: Plus und Minus sind gemischt!',
+    start(el, A) {
+      var lastK = '';
+      var _round10 = function round() {
+        var a, b, c, op, f, k;
+        do {
+          op = Math.random() < .5 ? '+' : MINUS;
+          if (op === '+') {
+            c = BIG();
+            a = rnd(c + 1);
+            b = c - a;
+          } else {
+            a = BIG();
+            b = rnd(a + 1);
+            c = a - b;
+          }
+          f = rnd(3);
+          k = a + op + b + '|' + f;
+        } while (k === lastK);
+        lastK = k;
+        var bx = '<span class="box">?</span>',
+          v = [a, b, c],
+          p = v[f];
+        var s = v.map(function (x, i) {
+          return i === f ? bx : "<span>" + x + "</span>";
+        });
+        A.task(["? " + op + " " + b + " = " + c, a + " " + op + " ? = " + c, a + " " + op + " " + b + " = ?"][f]);
+        el.innerHTML = "<div class=\"sum\">" + s[0] + "<span>" + op + "</span>" + s[1] + "<span>=</span>" + s[2] + "</div>" + PAD();
+        onPad(el, p, function (x) {
+          var y = el.querySelector('.box');
+          y.textContent = x;
+          y.classList.add('ok');
+          A.later(function () {
+            return A.step(_round10);
+          }, 1000);
+        });
+      };
+      _round10();
+    }
+  }, /* ---------- DEUTSCH: LESEN ---------- */
+  {
+    id: 'anlaut',
+    cat: 'd',
+    title: 'Anlaut-Detektiv',
+    sub: 'Womit fängt das Wort an?',
+    icon: '🔎',
+    color: '#d9468f',
+    neu: true,
+    say: 'Hör gut zu! Mit welchem Buchstaben fängt das Wort an?',
+    start(el, A) {
+      var next = deckOf(BILD.filter(function (b) {
+        return BUCHST.indexOf(b.w[0]) >= 0;
+      }));
+      var first = true;
+      var _round11 = function round() {
+        var p = next(),
+          L = p.w[0],
+          o = shuffle([L].concat(shuffle(BUCHST.filter(function (x) {
+            return x !== L;
+          })).slice(0, 3)));
+        A.task("Anlaut " + p.w);
+        el.innerHTML = "<div class=\"bildrow\"><span class=\"pic\">" + p.e + "</span><button class=\"round spk\" aria-label=\"Wort anh\xF6ren\">" + SPK + "</button></div><div class=\"opts\">" + o.map(function (l) {
+          return "<button class=\"opt lopt\" data-v=\"" + l + "\">" + l + " " + l.toLowerCase() + "</button>";
+        }).join('') + "</div><p class=\"wd klein\">&nbsp;</p>";
+        el.querySelector('.spk').onclick = function () {
+          return say(p.w, true);
+        };
+        hear(p.w, first);
+        first = false;
+        onPick(el, '.lopt', L, function () {
+          el.querySelector('.wd').innerHTML = "<b class=\"anl\">" + L + "</b>" + p.w.slice(1);
+          say(p.w, true);
+          A.later(function () {
+            return A.step(_round11);
+          }, 1500);
+        });
+      };
+      _round11();
+    }
+  }, {
+    id: 'silben',
+    cat: 'd',
+    title: 'Silben hören',
+    sub: 'Quatsch-Silben und Quatschwörter',
+    icon: '👂',
+    color: '#21b89a',
+    neu: true,
+    say: 'Hör gut zu! Welche Silbe hörst du? Tippe sie an.',
+    start(el, A) {
+      var first = true,
+        last = '';
+      var tot = G.sess.total;
+      var syl = function syl() {
+        return pick(SILBC) + pick(SILBV);
+      };
+      var _round12 = function round() {
+        var zwei = G.sess.solved >= Math.floor(tot / 2);
+        var w, o;
+        if (!zwei) {
+          var c = pick(SILBC),
+            v = pick(SILBV);
+          w = c + v;
+          var s = new Set([w]);
+          while (s.size < 3) s.add(c + pick(SILBV));
+          while (s.size < 4) s.add(pick(SILBC) + v);
+          o = shuffle(Array.from(s));
+        } else {
+          var c1, v1, c2, v2;
+          do {
+            c1 = pick(SILBC);
+            v1 = pick(SILBV);
+            c2 = pick(SILBC);
+            v2 = pick(SILBV);
+          } while (c1 === c2 && v1 === v2);
+          w = c1 + v1 + c2 + v2;
+          var _s = new Set([w]),
+            vars = [c1 + v1 + c2 + pick(SILBV), c1 + pick(SILBV) + c2 + v2, pick(SILBC) + v1 + c2 + v2, c2 + v2 + c1 + v1, c1 + v1 + pick(SILBC) + v2];
+          vars.forEach(function (x) {
+            if (_s.size < 4) _s.add(x);
+          });
+          while (_s.size < 4) _s.add(syl() + syl());
+          o = shuffle(Array.from(_s));
+        }
+        if (w === last) return _round12();
+        last = w;
+        var spoken = w[0].toUpperCase() + w.slice(1);
+        A.task("h\xF6rt \u201E" + w + "\u201C");
+        el.innerHTML = "<button class=\"bigspk\" aria-label=\"Nochmal anh\xF6ren\">" + SPK + "<span>Nochmal h\xF6ren</span></button><div class=\"opts wopts\">" + o.map(function (x) {
+          return "<button class=\"wopt\" data-v=\"" + x + "\">" + x + "</button>";
+        }).join('') + "</div>";
+        el.querySelector('.bigspk').onclick = function () {
+          return say(spoken, true);
+        };
+        hear(spoken, first);
+        first = false;
+        onPick(el, '.wopt', w, function () {
+          return A.later(function () {
+            return A.step(_round12);
+          }, 1000);
+        }, function () {
+          return A.later(function () {
+            return say(spoken, true);
+          }, 500);
+        });
+      };
+      _round12();
+    }
+  }, {
+    id: 'echt',
+    cat: 'd',
+    title: 'Echt oder Quatsch?',
+    sub: 'Gibt es das Wort wirklich?',
+    icon: '🤪',
+    color: '#ff8a3d',
+    neu: true,
+    say: 'Lies das Wort. Ist es ein echtes Wort oder ein Quatschwort?',
+    start(el, A) {
+      var nE = deckOf(ECHT),
+        nQ = deckOf(QUATSCH);
+      var _round13 = function round() {
+        var real = Math.random() < .5,
+          w = real ? nE() : nQ();
+        A.task("echt? " + w);
+        el.innerHTML = "<div class=\"wd\">" + w + "</div><div class=\"yn eq2\"><button data-v=\"1\"><span class=\"yic\">\u2705</span><span>Echtes Wort</span></button><button data-v=\"0\"><span class=\"yic\">\uD83E\uDD2A</span><span>Quatschwort</span></button></div><p class=\"fb\">&nbsp;</p>";
+        el.querySelectorAll('.yn button').forEach(function (btn) {
+          return btn.onclick = function () {
+            var said = btn.dataset.v === '1',
+              ok = said === real;
+            A.answer(said ? 'echt' : 'Quatsch', ok);
+            el.querySelectorAll('.yn button').forEach(function (x) {
+              return x.disabled = true;
+            });
+            btn.classList.add(ok ? 'right' : 'shake');
+            var fb = el.querySelector('.fb');
+            fb.textContent = real ? "\u201E" + w + "\u201C ist ein echtes Wort." : "\u201E" + w + "\u201C ist ein Quatschwort!";
+            fb.className = 'fb ' + (ok ? 'ok' : 'no');
+            say(w, true);
+            A.later(function () {
+              return A.step(_round13, ok);
+            }, ok ? 1300 : 2400);
+          };
+        });
+      };
+      _round13();
+    }
+  }, {
+    id: 'bildwort',
+    cat: 'd',
+    title: 'Welches Wort passt?',
+    sub: 'Lies genau – nur eins stimmt',
+    icon: '🖼️',
+    color: '#4fb3e8',
+    neu: true,
+    say: 'Welches Wort passt zum Bild? Lies ganz genau!',
+    start(el, A) {
+      var next = deckOf(BILD);
+      var _round14 = function round() {
+        var p = next(),
+          o = shuffle([p.w].concat(p.x));
+        A.task("Bild " + p.w);
+        el.innerHTML = "<span class=\"pic\">" + p.e + "</span><div class=\"opts wopts\">" + o.map(function (x) {
+          return "<button class=\"wopt\" data-v=\"" + x + "\">" + x + "</button>";
+        }).join('') + "</div>";
+        onPick(el, '.wopt', p.w, function () {
+          say(p.w, true);
+          A.later(function () {
+            return A.step(_round14);
+          }, 1200);
+        });
+      };
+      _round14();
+    }
+  }, {
+    id: 'wortbau',
+    cat: 'd',
+    title: 'Wörter bauen',
+    sub: 'Buchstaben in die richtige Reihe',
+    icon: '🧩',
+    color: '#8c6cf0',
+    neu: true,
+    say: 'Bau das Wort! Tippe die Buchstaben der Reihe nach an.',
+    start(el, A) {
+      var kurz = deckOf(['Oma', 'Eis', 'Wal', 'Arm', 'Maus', 'Mais', 'Nase', 'Rose', 'Wurm', 'Reis', 'Mama']),
+        lang = deckOf(['Insel', 'Sonne', 'Welle', 'Melone', 'Ameise', 'Wasser', 'Lineal']);
+      var first = true;
+      var tot = G.sess.total;
+      var _round15 = function round() {
+        var w = (G.sess.solved < Math.ceil(tot / 2) ? kurz : lang)(),
+          p = BW(w);
+        var pos = 0,
+          err = 0;
+        A.task("baut " + w);
+        var extra = pick(BUCHST.filter(function (x) {
+          return w.toLowerCase().indexOf(x.toLowerCase()) < 0;
+        })).toLowerCase();
+        var tiles = w.split('');
+        if (w.length <= 5) tiles.push(extra);
+        tiles = shuffle(tiles);
+        if (tiles.join('') === w) tiles.reverse();
+        el.innerHTML = "<div class=\"bildrow\"><span class=\"pic\">" + p.e + "</span><button class=\"round spk\" aria-label=\"Wort anh\xF6ren\">" + SPK + "</button></div><div class=\"slots\">" + w.split('').map(function () {
+          return '<span class="slt"></span>';
+        }).join('') + "</div><div class=\"tiles2\">" + tiles.map(function (t) {
+          return "<button class=\"ltile\" data-v=\"" + t + "\">" + t + "</button>";
+        }).join('') + "</div>";
+        el.querySelector('.spk').onclick = function () {
+          return say(w, true);
+        };
+        hear(w, first);
+        first = false;
+        var slots = el.querySelectorAll('.slt');
+        el.querySelectorAll('.ltile').forEach(function (b) {
+          return b.onclick = function () {
+            if (b.disabled || pos >= w.length) return;
+            var v = b.dataset.v,
+              ok = v === w[pos];
+            A.answer(v, ok, "baut " + w);
+            if (ok) {
+              b.disabled = true;
+              b.classList.add('used');
+              slots[pos].textContent = v;
+              slots[pos].classList.add('ok');
+              pos++;
+              if (pos === w.length) {
+                el.querySelector('.slots').classList.add('fertig');
+                say(w, true);
+                A.later(function () {
+                  return A.step(_round15, err === 0);
+                }, 1500);
+              }
+            } else {
+              err++;
+              b.classList.add('shake');
+              A.later(function () {
+                return b.classList.remove('shake');
+              }, 480);
+            }
+          };
+        });
+      };
+      _round15();
+    }
+  }, {
+    id: 'wblitz',
+    cat: 'd',
+    title: 'Wörter-Blitz',
+    sub: 'Ganzwörter blitzschnell lesen',
+    icon: '💡',
+    color: '#e0a800',
+    dark: true,
+    neu: true,
+    say: 'Schau genau! Das Wort ist nur kurz zu sehen. Welches Wort war es?',
+    start(el, A) {
+      var next = deckOf(GANZ);
+      var _round16 = function round() {
+        var w = next(),
+          o = shuffle([w].concat(BLITZ[w]));
+        A.task("Blitz " + w);
+        el.innerHTML = "<div class=\"blitzwort\"><span class=\"wd\">" + w + "</span></div><button class=\"bbtn klein\" data-a=\"peek\">\uD83D\uDC40 Nochmal kurz zeigen</button><div class=\"opts wopts\">" + o.map(function (x) {
+          return "<button class=\"wopt\" data-v=\"" + x + "\">" + x + "</button>";
+        }).join('') + "</div>";
+        var bw = el.querySelector('.blitzwort'),
+          flash = function flash(ms) {
+            bw.classList.remove('zu');
+            A.later(function () {
+              return bw.classList.add('zu');
+            }, ms);
+          };
+        flash(1500);
+        el.querySelector('[data-a=peek]').onclick = function () {
+          sfx('tap');
+          flash(900);
+        };
+        onPick(el, '.wopt', w, function () {
+          bw.classList.remove('zu');
+          el.querySelector('[data-a=peek]').disabled = true;
+          say(w, true);
+          A.later(function () {
+            return A.step(_round16);
+          }, 1200);
+        }, function () {
+          return flash(1000);
+        });
+      };
+      _round16();
+    }
+  }, {
+    id: 'satzbild',
+    cat: 'd',
+    title: 'Lies und finde',
+    sub: 'Welches Bild passt zum Satz?',
+    icon: '📖',
+    color: '#2fb344',
+    neu: true,
+    say: 'Lies den Satz. Welches Bild passt dazu?',
+    start(el, A) {
+      var next = deckOf(SATZBILD);
+      var _round17 = function round() {
+        var t = next(),
+          inS = function inS(w) {
+            return t.s.toLowerCase().indexOf(w.toLowerCase()) >= 0;
+          },
+          o = shuffle([t.b].concat(shuffle(BILD.filter(function (b) {
+            return !inS(b.w) && b.w !== t.b;
+          })).slice(0, 2).map(function (b) {
+            return b.w;
+          })));
+        A.task(t.s);
+        el.innerHTML = "<div class=\"satz\">" + t.s + "</div><div class=\"opts\">" + o.map(function (w) {
+          return "<button class=\"opt popt\" data-v=\"" + w + "\" aria-label=\"" + w + "\">" + BW(w).e + "</button>";
+        }).join('') + "</div>";
+        onPick(el, '.popt', t.b, function () {
+          say(t.s, true);
+          A.later(function () {
+            return A.step(_round17);
+          }, 1800);
+        });
+      };
+      _round17();
+    }
+  }, {
+    id: 'quatsch',
+    cat: 'd',
+    title: 'Stimmt der Satz?',
+    sub: 'Sinn oder Unsinn?',
+    icon: '🤔',
+    color: '#e8342f',
+    neu: true,
+    say: 'Lies den Satz genau. Stimmt das, oder ist es Quatsch?',
+    start(el, A) {
+      var next = deckOf(SAETZE);
+      var _round18 = function round() {
+        var t = next();
+        A.task(t.s);
+        el.innerHTML = "<div class=\"satz\">" + t.s + "</div><div class=\"yn eq2\"><button data-v=\"1\"><span class=\"yic\">\uD83D\uDC4D</span><span>Das stimmt</span></button><button data-v=\"0\"><span class=\"yic\">\uD83E\uDD2A</span><span>Quatsch!</span></button></div><p class=\"fb\">&nbsp;</p>";
+        el.querySelectorAll('.yn button').forEach(function (btn) {
+          return btn.onclick = function () {
+            var said = btn.dataset.v === '1',
+              ok = said === !!t.j;
+            A.answer(said ? 'stimmt' : 'Quatsch', ok);
+            el.querySelectorAll('.yn button').forEach(function (x) {
+              return x.disabled = true;
+            });
+            btn.classList.add(ok ? 'right' : 'shake');
+            var fb = el.querySelector('.fb');
+            fb.textContent = t.j ? 'Ja, das stimmt!' : 'Das ist Quatsch!';
+            fb.className = 'fb ' + (ok ? 'ok' : 'no');
+            say(t.s, true);
+            A.later(function () {
+              return A.step(_round18, ok);
+            }, ok ? 1500 : 2600);
+          };
+        });
+      };
+      _round18();
+    }
+  }, {
+    id: 'vorlesen',
+    cat: 'd',
+    title: 'Lies laut vor',
+    sub: 'Silben, Wörter und Sätze',
+    icon: '🗣️',
+    color: '#ff4f7b',
+    ft: false,
+    neu: true,
+    say: 'Lies laut vor! Dann tippe auf Prüfen und hör, ob du richtig gelesen hast.',
+    start(el, A) {
+      var tot = G.sess.total,
+        lv = VORLESE.map(function (l) {
+          return deckOf(l);
+        });
+      var _round19 = function round() {
+        var s = G.sess.solved,
+          stufe = Math.min(3, Math.floor(s * 4 / tot)),
+          t = lv[stufe]();
+        A.task("liest \u201E" + t + "\u201C");
+        el.innerHTML = "<div class=\"" + (stufe === 3 ? 'satz' : 'wd') + "\">" + t + "</div><div class=\"row3\"><button class=\"btn\" data-a=\"hoer\">" + SPK + " Pr\xFCfen</button></div><div class=\"row3 bewerten\" hidden><button class=\"btn\" data-a=\"ok\">\u2713 Richtig gelesen</button><button class=\"btn ghost2\" data-a=\"nochmal\">\u21BB Nochmal \xFCben</button></div>";
+        var hoer = el.querySelector('[data-a=hoer]'),
+          bew = el.querySelector('.bewerten');
+        hoer.onclick = function () {
+          say(stufe < 2 ? t[0].toUpperCase() + t.slice(1) : t, true);
+          bew.hidden = false;
+        };
+        bew.onclick = function (e) {
+          var b = e.target.closest('button');
+          if (!b) return;
+          var ok = b.dataset.a === 'ok';
+          A.answer(ok ? 'richtig gelesen' : 'nochmal üben', ok);
+          if (ok) {
+            bew.querySelectorAll('button').forEach(function (x) {
+              return x.disabled = true;
+            });
+            A.later(function () {
+              return A.step(_round19);
+            }, 700);
+          } else {
+            bew.hidden = true;
+            toast('Lies es noch einmal laut!');
+          }
+        };
+      };
+      _round19();
+    }
   }];
 
   /* ================= Start & Menü ================= */
@@ -1870,6 +3071,36 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
   $('#switchBtn').onclick = function () {
     resetPick();
     show('start');
+  };
+  var CATS = [{
+    k: 'z',
+    t: 'Verliebte Zahlen',
+    i: '💞',
+    c: '#ff4f7b'
+  }, {
+    k: 'r',
+    t: 'Rechnen bis 10',
+    i: '🧮',
+    c: '#21b89a'
+  }, {
+    k: 'd',
+    t: 'Lesen',
+    i: '📖',
+    c: '#8c6cf0'
+  }];
+  var MCAT = 'z';
+  var gcat = function gcat(g) {
+      return g.cat || 'z';
+    },
+    gst = function gst(g) {
+      return D.best[CH.id + '|' + g.id] || 0;
+    };
+  $('#cats').onclick = function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    MCAT = b.dataset.c;
+    sfx('tap');
+    renderMenu();
   };
   $('#tiles').onclick = function (e) {
     var t = e.target.closest('.tile');
