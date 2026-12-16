@@ -1,4 +1,4 @@
-# Die verliebten Zahlen – Einrichtung des Online-Speichers
+# Lernplattform 1. Klassen – Einrichtung des Online-Speichers
 
 Die Ergebnisse werden **nur online** gespeichert, in einer Google-Tabelle in **deinem** Google-Konto.
 Auf den iPads wird nichts gespeichert. Einmalig ca. 10 Minuten, am besten am Computer.
@@ -55,7 +55,7 @@ Oder schick mir die Adresse, dann trage ich sie ein.
 - Jede PIN muss anders sein.
 
 ## Gut zu wissen
-- **Lehrerbereich:** den Titel „Die verliebten Zahlen“ 2 Sekunden gedrückt halten und die PIN eingeben.
+- **Lehrerbereich:** den Titel „Lernplattform 1. Klassen“ 2 Sekunden gedrückt halten und die PIN eingeben.
   Nach 8 falschen Versuchen ist der Zugang 10 Minuten gesperrt.
 - **Rohdaten:** Alle Spielrunden stehen auch direkt in der Tabelle im Blatt **„Spielrunden“**.
   Löschen bitte nur über die App.

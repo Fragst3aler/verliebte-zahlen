@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Verliebte Zahlen">
+<meta name="apple-mobile-web-app-title" content="Lernplattform">
 <meta name="theme-color" content="#ff4f7b">
-<title>Die verliebten Zahlen</title>
+<title>Lernplattform 1. Klassen</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
@@ -38,14 +38,20 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid 
 .klist{display:flex;flex-wrap:wrap;gap:8px}.klist span{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:12px;background:#f6f3f8}.klist img{width:40px;height:40px;object-fit:contain}
 
 /* Start */
-.hero{background:linear-gradient(#86cff6,#cfeeff);display:flex;flex-direction:column;align-items:center;padding-top:calc(env(safe-area-inset-top,0px) + clamp(10px,2vh,24px));overflow:hidden}
-#duo{width:min(600px,92vw);height:auto;display:block;margin-bottom:-1px}
-.ground{height:22px;width:100%;background:#7bd389}
+.hero{position:relative;overflow:hidden;line-height:0}
+#duo{width:100%;height:42vw;max-height:44vh;min-height:230px;display:block}
 #bigHeart{transform-box:fill-box;transform-origin:center;animation:beat 1.4s ease-in-out infinite}
-.titlebox{text-align:center;padding:clamp(16px,3vh,28px) 16px 0}
-#title{font-size:clamp(44px,6.4vw,72px);color:var(--rose);-webkit-touch-callout:none}
-.tag{font-size:clamp(22px,2.8vw,30px);margin:6px 0 0;color:var(--soft)}
-.who{display:flex;flex-direction:column;align-items:center;gap:22px;padding:clamp(18px,3vh,34px) 16px 40px}
+#duo .fl{animation:float 4s ease-in-out infinite}#duo .f2{animation-duration:5s;animation-delay:-1.5s}#duo .f3{animation-duration:4.6s;animation-delay:-3s}
+#duo .hop1{animation:hop 2.6s ease-in-out infinite}#duo .hop2{animation:hop 2.6s ease-in-out infinite;animation-delay:-1.3s}
+@media (orientation:landscape){#duo{max-height:34vh}.titlebox{margin-top:10px;padding:10px 26px 12px}}
+@keyframes float{50%{transform:translateY(-12px)}}
+@keyframes hop{0%,70%,100%{transform:translateY(0)}80%{transform:translateY(-10px)}}
+#start{background:#8fd67f;background:linear-gradient(#8fd67f,#c6eeb4 45%,#e8f8df)}
+.titlebox{text-align:center;margin:clamp(12px,2.4vh,24px) auto 0;padding:14px 28px 16px;background:rgba(255,255,255,.88);border-radius:30px;box-shadow:0 8px 24px rgba(43,35,64,.10);max-width:92vw}
+#title{font-size:clamp(40px,6vw,68px);color:var(--rose);-webkit-touch-callout:none}
+#title .kl1{color:#8c6cf0;white-space:nowrap}
+.tag{font-size:clamp(20px,2.6vw,28px);margin:6px 0 0;color:var(--soft)}
+.who{display:flex;flex-direction:column;align-items:center;gap:22px;margin:clamp(14px,2.4vh,24px) auto 30px;padding:clamp(18px,3vh,30px) 26px;background:rgba(255,255,255,.72);border-radius:34px;box-shadow:0 8px 24px rgba(43,35,64,.08);max-width:94vw}
 .picker{display:flex;align-items:center;gap:16px;width:min(520px,92vw);min-height:88px;padding:10px 22px 10px 12px;border-radius:28px;background:#fff;box-shadow:0 6px 0 var(--line),0 14px 30px rgba(43,35,64,.08);font:600 24px Fredoka,sans-serif;text-align:left}
 .picker #pickName{flex:1}
 .chev{font-size:26px;color:var(--soft)}
@@ -248,7 +254,8 @@ tr.click{cursor:pointer}tr.click:hover,tr.click:active{background:#fbf6fd}
 @supports not (width:clamp(1px,1vw,2px)){
   .hs{width:150px}.tgt .hs{width:92px}.yn .hs{width:88px}.drop{width:110px}.drop .hs{width:100%}
   .opt{width:120px;font-size:50px}.key{width:86px;font-size:40px}.op{font-size:54px}.ten{font-size:84px}.sum{font-size:90px}
-  #title{font-size:56px}.tag{font-size:26px}.hi{font-size:30px}.mtitle{font-size:32px}.gbar h2{font-size:30px}.instr{font-size:22px}
+  .titlebox{margin-top:16px}.who{margin-top:18px;margin-bottom:30px;padding:24px 26px}
+  #title{font-size:54px}.tag{font-size:24px}.hi{font-size:30px}.mtitle{font-size:32px}.gbar h2{font-size:30px}.instr{font-size:22px}
   .bigstars svg{width:100px}#dTitle{font-size:44px}#dText{font-size:24px}.bub{font-size:48px}.card .front{font-size:62px}
   .agrid button{font-size:17px}
 }
@@ -342,39 +349,61 @@ tr.click{cursor:pointer}tr.click:hover,tr.click:active{background:#fbf6fd}
 
 <section id="start" class="screen on">
   <div class="hero">
-    <svg id="duo" viewBox="0 0 400 262" role="img" aria-label="Zwei verliebte Zahlen halten ein Herz">
-      <defs><radialGradient id="gl" cx=".33" cy=".28" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
-      <g fill="#fff" opacity=".92"><ellipse cx="62" cy="52" rx="36" ry="14"/><ellipse cx="80" cy="42" rx="22" ry="16"/><ellipse cx="336" cy="74" rx="34" ry="12"/><ellipse cx="350" cy="64" rx="20" ry="14"/></g>
-      <ellipse cx="200" cy="300" rx="290" ry="66" fill="#7bd389"/>
-      <ellipse cx="122" cy="240" rx="58" ry="8" fill="#000" opacity=".1"/><ellipse cx="278" cy="240" rx="58" ry="8" fill="#000" opacity=".1"/>
-      <path d="M176 128Q192 104 192 80M224 128Q208 104 208 80" stroke-width="11" stroke-linecap="round" fill="none" stroke="#ff4f7b"/>
-      <path d="M224 128Q208 104 208 80" stroke-width="11" stroke-linecap="round" fill="none" stroke="#4fb3e8"/>
-      <g id="bigHeart"><path transform="translate(168 30) scale(.64)" d="M50 90C22 70 4 52 4 31 4 16 16 5 29 5c9 0 16 5 21 13 5-8 12-13 21-13 13 0 25 11 25 26 0 21-18 39-46 59z" fill="#ff2e63"/></g>
-      <g>
-        <ellipse cx="98" cy="236" rx="20" ry="10" fill="#d93a63"/><ellipse cx="146" cy="236" rx="20" ry="10" fill="#d93a63"/>
-        <circle cx="122" cy="160" r="76" fill="#ff4f7b"/><circle cx="122" cy="160" r="76" fill="url(#gl)"/>
-        <circle cx="104" cy="128" r="13" fill="#fff"/><circle cx="108" cy="130" r="7" fill="#2b2340"/>
-        <circle cx="142" cy="128" r="13" fill="#fff"/><circle cx="146" cy="130" r="7" fill="#2b2340"/>
-        <ellipse cx="90" cy="152" rx="10" ry="6" fill="#ffb3c6"/><ellipse cx="158" cy="152" rx="10" ry="6" fill="#ffb3c6"/>
-        <path d="M110 150Q124 164 138 150" stroke="#2b2340" stroke-width="5" fill="none" stroke-linecap="round"/>
-        <text id="nL" x="122" y="216" text-anchor="middle" font-size="56" font-family="Fredoka,sans-serif" font-weight="700" fill="#fff">3</text>
+    <svg id="duo" viewBox="0 0 800 340" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Eine fröhliche Schule mit Buchstaben und Zahlen">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6cc3f2"/><stop offset="1" stop-color="#d9f2ff"/></linearGradient>
+        <radialGradient id="gl" cx=".33" cy=".28" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="800" height="340" fill="url(#sky)"/>
+      <g class="sun"><circle cx="92" cy="72" r="58" fill="#fff3b0" opacity=".55"/><circle cx="92" cy="72" r="38" fill="#ffd23f"/><circle cx="80" cy="66" r="4" fill="#7a5a00"/><circle cx="104" cy="66" r="4" fill="#7a5a00"/><path d="M78 82Q92 94 106 82" stroke="#7a5a00" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+      <g fill="none" stroke-width="13" opacity=".5"><path d="M160 300A240 240 0 0 1 640 300" stroke="#ff6b6b"/><path d="M173 300A227 227 0 0 1 627 300" stroke="#ffb347"/><path d="M186 300A214 214 0 0 1 614 300" stroke="#ffe066"/><path d="M199 300A201 201 0 0 1 601 300" stroke="#6bd48a"/><path d="M212 300A188 188 0 0 1 588 300" stroke="#5aa9ff"/><path d="M225 300A175 175 0 0 1 575 300" stroke="#a78bfa"/></g>
+      <g fill="#fff" opacity=".95"><ellipse cx="250" cy="52" rx="44" ry="15"/><ellipse cx="270" cy="40" rx="26" ry="18"/><ellipse cx="630" cy="48" rx="50" ry="16"/><ellipse cx="652" cy="35" rx="28" ry="19"/><ellipse cx="742" cy="128" rx="34" ry="11"/><ellipse cx="752" cy="120" rx="18" ry="12"/></g>
+      <g font-family="Fredoka,Arial Rounded MT Bold,sans-serif" font-weight="700" text-anchor="middle" stroke="#fff" stroke-width="3">
+        <text class="fl f1" x="190" y="150" font-size="44" fill="#ff4f7b">A</text>
+        <text class="fl f2" x="330" y="104" font-size="38" fill="#21b89a">3</text>
+        <text class="fl f3" x="470" y="96" font-size="38" fill="#4fb3e8">7</text>
+        <text class="fl f1" x="545" y="150" font-size="40" fill="#8c6cf0">b</text>
+        <text class="fl f2" x="712" y="214" font-size="42" fill="#ff9f1c">M</text>
+        <text class="fl f3" x="48" y="196" font-size="40" fill="#21b89a">+</text>
+        <text class="fl f2" x="760" y="74" font-size="34" fill="#ff4f7b">5</text>
       </g>
+      <ellipse cx="140" cy="340" rx="280" ry="78" fill="#a9e39b"/><ellipse cx="680" cy="346" rx="300" ry="90" fill="#a9e39b"/>
       <g>
-        <ellipse cx="254" cy="236" rx="20" ry="10" fill="#2b8fc7"/><ellipse cx="302" cy="236" rx="20" ry="10" fill="#2b8fc7"/>
-        <circle cx="278" cy="160" r="76" fill="#4fb3e8"/><circle cx="278" cy="160" r="76" fill="url(#gl)"/>
-        <circle cx="258" cy="128" r="13" fill="#fff"/><circle cx="254" cy="130" r="7" fill="#2b2340"/>
-        <circle cx="296" cy="128" r="13" fill="#fff"/><circle cx="292" cy="130" r="7" fill="#2b2340"/>
-        <ellipse cx="244" cy="152" rx="10" ry="6" fill="#ffb3c6"/><ellipse cx="312" cy="152" rx="10" ry="6" fill="#ffb3c6"/>
-        <path d="M264 150Q278 164 292 150" stroke="#2b2340" stroke-width="5" fill="none" stroke-linecap="round"/>
-        <text id="nR" x="278" y="216" text-anchor="middle" font-size="56" font-family="Fredoka,sans-serif" font-weight="700" fill="#fff">7</text>
+        <rect x="388" y="112" width="24" height="40" fill="#ffd9a0"/><path d="M382 116L400 96L418 116Z" fill="#e2483d"/><circle cx="400" cy="128" r="7" fill="#ffd23f"/>
+        <rect x="336" y="186" width="128" height="114" rx="6" fill="#ffe8b8"/>
+        <path d="M320 192L400 136L480 192Z" fill="#ff6b5b"/><path d="M320 192L400 136L480 192" fill="none" stroke="#e2483d" stroke-width="6" stroke-linejoin="round"/>
+        <circle cx="400" cy="170" r="14" fill="#fff"/><path d="M400 162V170H406" stroke="#2b2340" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <rect x="348" y="208" width="30" height="28" rx="4" fill="#9fdcff" stroke="#fff" stroke-width="4"/><rect x="422" y="208" width="30" height="28" rx="4" fill="#9fdcff" stroke="#fff" stroke-width="4"/>
+        <path d="M384 300V262Q400 246 416 262V300Z" fill="#b5653a"/><circle cx="409" cy="282" r="3" fill="#ffd23f"/>
       </g>
-      <circle cx="192" cy="80" r="8" fill="#ff4f7b"/><circle cx="208" cy="80" r="8" fill="#4fb3e8"/>
+      <path d="M0 296Q120 270 250 288T520 286T800 282V340H0Z" fill="#8fd67f"/>
+      <g><circle cx="300" cy="300" r="6" fill="#fff"/><circle cx="300" cy="300" r="3" fill="#ffd23f"/><circle cx="490" cy="306" r="6" fill="#ff9fc0"/><circle cx="490" cy="306" r="3" fill="#fff"/><circle cx="740" cy="300" r="6" fill="#fff"/><circle cx="740" cy="300" r="3" fill="#ffd23f"/><circle cx="60" cy="306" r="6" fill="#ff9fc0"/><circle cx="60" cy="306" r="3" fill="#fff"/></g>
+      <ellipse cx="215" cy="318" rx="58" ry="8" fill="#000" opacity=".1"/><ellipse cx="590" cy="318" rx="58" ry="8" fill="#000" opacity=".1"/>
+      <g class="hop1">
+        <ellipse cx="190" cy="314" rx="16" ry="8" fill="#5b3fc4"/><ellipse cx="240" cy="314" rx="16" ry="8" fill="#5b3fc4"/>
+        <rect x="156" y="196" width="118" height="114" rx="16" fill="#8c6cf0"/>
+        <rect x="166" y="188" width="98" height="112" rx="10" fill="#fff"/><path d="M215 190V300" stroke="#e4dcff" stroke-width="4"/>
+        <circle cx="198" cy="214" r="10" fill="#fff" stroke="#2b2340" stroke-width="2"/><circle cx="201" cy="216" r="5" fill="#2b2340"/>
+        <circle cx="232" cy="214" r="10" fill="#fff" stroke="#2b2340" stroke-width="2"/><circle cx="235" cy="216" r="5" fill="#2b2340"/>
+        <ellipse cx="184" cy="232" rx="8" ry="5" fill="#ffb3c6"/><ellipse cx="246" cy="232" rx="8" ry="5" fill="#ffb3c6"/>
+        <path d="M204 234Q215 244 226 234" stroke="#2b2340" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <text id="lt" x="215" y="290" text-anchor="middle" font-size="44" font-family="Fredoka,sans-serif" font-weight="700" fill="#8c6cf0">A</text>
+      </g>
+      <g class="hop2">
+        <ellipse cx="566" cy="314" rx="17" ry="9" fill="#13876f"/><ellipse cx="614" cy="314" rx="17" ry="9" fill="#13876f"/>
+        <circle cx="590" cy="248" r="64" fill="#21b89a"/><circle cx="590" cy="248" r="64" fill="url(#gl)"/>
+        <circle cx="572" cy="222" r="11" fill="#fff"/><circle cx="575" cy="224" r="6" fill="#2b2340"/>
+        <circle cx="608" cy="222" r="11" fill="#fff"/><circle cx="611" cy="224" r="6" fill="#2b2340"/>
+        <ellipse cx="558" cy="242" rx="8" ry="5" fill="#ffb3c6"/><ellipse cx="622" cy="242" rx="8" ry="5" fill="#ffb3c6"/>
+        <path d="M580 240Q590 250 600 240" stroke="#2b2340" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <text id="eq" x="590" y="292" text-anchor="middle" font-size="34" font-family="Fredoka,sans-serif" font-weight="700" fill="#fff">3+7</text>
+      </g>
+      <g id="bigHeart"><path transform="translate(492 176) scale(.36)" d="M50 90C22 70 4 52 4 31 4 16 16 5 29 5c9 0 16 5 21 13 5-8 12-13 21-13 13 0 25 11 25 26 0 21-18 39-46 59z" fill="#ff2e63"/></g>
     </svg>
-    <div class="ground"></div>
   </div>
   <div class="titlebox">
-    <h1 id="title">Die verliebten Zahlen</h1>
-    <p class="tag">Zusammen sind wir 10!</p>
+    <h1 id="title">Lernplattform <span class="kl1">1. Klassen</span></h1>
+    <p class="tag">Zahlen · Rechnen · Lesen – spielend lernen!</p>
   </div>
   <div class="who">
     <p class="who-l">In welche Klasse gehst du?</p>
@@ -454,7 +483,8 @@ tr.click{cursor:pointer}tr.click:hover,tr.click:active{background:#fbf6fd}
 </script>
 <script>
 /* AUTOMATISCH ERZEUGT aus app-quelle.js (übersetzt für ältere iPads, siehe README). Änderungen bitte in app-quelle.js machen. */
-function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == typeof h && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator.return && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(typeof e + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, catch: function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
+function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? (c > 1 && (G.n = c < 3 ? -1 : u), d(c, u)) : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i.return) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
+function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
 function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
 function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
 {
@@ -504,30 +534,30 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
     });
   };
   var api = /*#__PURE__*/function () {
-    var _ref = _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime().mark(function _callee(action, data) {
-      var payload, j, r;
-      return _regeneratorRuntime().wrap(function _callee$(_context) {
-        while (1) switch (_context.prev = _context.next) {
+    var _ref = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee(action, data) {
+      var payload, j, r, _t, _t2;
+      return _regenerator().w(function (_context) {
+        while (1) switch (_context.p = _context.n) {
           case 0:
             if (data === void 0) {
               data = {};
             }
             if (SERVER) {
-              _context.next = 3;
+              _context.n = 1;
               break;
             }
             throw new Error('noserver');
-          case 3:
+          case 1:
             payload = Object.assign({
               action
             }, data);
             j = null;
             if (JSONP) {
-              _context.next = 21;
+              _context.n = 7;
               break;
             }
-            _context.prev = 6;
-            _context.next = 9;
+            _context.p = 2;
+            _context.n = 3;
             return fetch(SERVER, {
               method: 'POST',
               headers: {
@@ -536,56 +566,53 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
               body: JSON.stringify(payload),
               redirect: 'follow'
             });
-          case 9:
-            r = _context.sent;
-            _context.next = 12;
+          case 3:
+            r = _context.v;
+            _context.n = 4;
             return r.json();
-          case 12:
-            j = _context.sent;
-            _context.next = 21;
+          case 4:
+            j = _context.v;
+            _context.n = 7;
             break;
-          case 15:
-            _context.prev = 15;
-            _context.t0 = _context["catch"](6);
-            LASTERR = String(_context.t0 && _context.t0.message || _context.t0);
+          case 5:
+            _context.p = 5;
+            _t = _context.v;
+            LASTERR = String(_t && _t.message || _t);
             if (!(navigator.onLine === false)) {
-              _context.next = 20;
+              _context.n = 6;
               break;
             }
             throw new Error('net');
-          case 20:
+          case 6:
             JSONP = true;
-          case 21:
+          case 7:
             if (j) {
-              _context.next = 32;
+              _context.n = 11;
               break;
             }
-            _context.prev = 22;
-            _context.next = 25;
+            _context.p = 8;
+            _context.n = 9;
             return jsonp(payload);
-          case 25:
-            j = _context.sent;
-            _context.next = 32;
+          case 9:
+            j = _context.v;
+            _context.n = 11;
             break;
-          case 28:
-            _context.prev = 28;
-            _context.t1 = _context["catch"](22);
-            LASTERR = _context.t1.message;
+          case 10:
+            _context.p = 10;
+            _t2 = _context.v;
+            LASTERR = _t2.message;
             throw new Error('net');
-          case 32:
+          case 11:
             if (!(!j || !j.ok)) {
-              _context.next = 34;
+              _context.n = 12;
               break;
             }
             throw new Error(j && j.error || 'Fehler');
-          case 34:
+          case 12:
             LASTERR = '';
-            return _context.abrupt("return", j);
-          case 36:
-          case "end":
-            return _context.stop();
+            return _context.a(2, j);
         }
-      }, _callee, null, [[6, 15], [22, 28]]);
+      }, _callee, null, [[8, 10], [2, 5]]);
     }));
     return function api(_x, _x2) {
       return _ref.apply(this, arguments);
@@ -606,30 +633,29 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
     if (KK && !TP) D.settings = Object.assign(SDEF(), CFGS[KK] || {});
   };
   var _loadConfig = /*#__PURE__*/function () {
-    var _ref2 = _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
-      return _regeneratorRuntime().wrap(function _callee2$(_context2) {
-        while (1) switch (_context2.prev = _context2.next) {
+    var _ref2 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee2() {
+      var _t3, _t4;
+      return _regenerator().w(function (_context2) {
+        while (1) switch (_context2.p = _context2.n) {
           case 0:
-            _context2.prev = 0;
-            _context2.t0 = applyCfg;
-            _context2.next = 4;
+            _context2.p = 0;
+            _t3 = applyCfg;
+            _context2.n = 1;
             return api('config');
-          case 4:
-            _context2.t1 = _context2.sent;
-            (0, _context2.t0)(_context2.t1);
+          case 1:
+            _t3(_context2.v);
             setNet(true);
-            _context2.next = 13;
+            _context2.n = 3;
             break;
-          case 9:
-            _context2.prev = 9;
-            _context2.t2 = _context2["catch"](0);
+          case 2:
+            _context2.p = 2;
+            _t4 = _context2.v;
             setNet(false);
             if (SERVER) setTimeout(_loadConfig, 20000);
-          case 13:
-          case "end":
-            return _context2.stop();
+          case 3:
+            return _context2.a(2);
         }
-      }, _callee2, null, [[0, 9]]);
+      }, _callee2, null, [[0, 2]]);
     }));
     return function loadConfig() {
       return _ref2.apply(this, arguments);
@@ -641,51 +667,50 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
     flush();
   };
   var flush = /*#__PURE__*/function () {
-    var _ref3 = _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime().mark(function _callee3() {
-      var _i, _Array$from, _Array$from$_i, id, body;
-      return _regeneratorRuntime().wrap(function _callee3$(_context3) {
-        while (1) switch (_context3.prev = _context3.next) {
+    var _ref3 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee3() {
+      var _i, _Array$from, _Array$from$_i, id, body, _t5;
+      return _regenerator().w(function (_context3) {
+        while (1) switch (_context3.p = _context3.n) {
           case 0:
             if (!(flushing || !Q.size || !SERVER)) {
-              _context3.next = 2;
+              _context3.n = 1;
               break;
             }
-            return _context3.abrupt("return");
-          case 2:
+            return _context3.a(2);
+          case 1:
             flushing = true;
-            _context3.prev = 3;
+            _context3.p = 2;
             _i = 0, _Array$from = Array.from(Q.entries());
-          case 5:
+          case 3:
             if (!(_i < _Array$from.length)) {
-              _context3.next = 13;
+              _context3.n = 6;
               break;
             }
             _Array$from$_i = _Array$from[_i], id = _Array$from$_i[0], body = _Array$from$_i[1];
-            _context3.next = 9;
+            _context3.n = 4;
             return api('log', {
               session: JSON.parse(body)
             });
-          case 9:
+          case 4:
             if (Q.get(id) === body) Q.delete(id);
-          case 10:
+          case 5:
             _i++;
-            _context3.next = 5;
+            _context3.n = 3;
             break;
-          case 13:
+          case 6:
             setNet(true);
-            _context3.next = 19;
+            _context3.n = 8;
             break;
-          case 16:
-            _context3.prev = 16;
-            _context3.t0 = _context3["catch"](3);
+          case 7:
+            _context3.p = 7;
+            _t5 = _context3.v;
             setNet(false);
-          case 19:
+          case 8:
             flushing = false;
-          case 20:
-          case "end":
-            return _context3.stop();
+          case 9:
+            return _context3.a(2);
         }
-      }, _callee3, null, [[3, 16]]);
+      }, _callee3, null, [[2, 7]]);
     }));
     return function flush() {
       return _ref3.apply(this, arguments);
@@ -711,6 +736,7 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
       return e.classList.toggle('on', e.id === id);
     });
     window.scrollTo(0, 0);
+    if (typeof UPD !== 'undefined' && UPD && id === 'start') setTimeout(_tryReload, 300);
   };
   var toast = function toast(t) {
     var e = $('#toast');
@@ -959,6 +985,45 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
       return sayAdd(t);
     }, 40);else say(t, true);
   };
+  var checkUpdate = function checkUpdate() {
+    if (!UPD) {
+      try {
+        var x = new XMLHttpRequest();
+        x.open('GET', 'version.json?t=' + Date.now(), true);
+        x.onload = function () {
+          try {
+            var v = JSON.parse(x.responseText).app;
+            if (v && v !== APP) {
+              UPD = true;
+              _tryReload();
+            }
+          } catch (e) {}
+        };
+        x.send();
+      } catch (e) {}
+    } else _tryReload();
+  };
+  var _tryReload = function tryReload() {
+    if (!UPD) return;
+    var cur = document.querySelector('.screen.on');
+    if (G || !cur || cur.id !== 'start') return; // nur auf dem Startbildschirm, nie mitten im Spiel
+    if (Q.size) {
+      flush();
+      setTimeout(_tryReload, 5000);
+      return;
+    } // erst alle Ergebnisse senden
+    var n = 0;
+    try {
+      var r = JSON.parse(sessionStorage.getItem('vzReload') || '{}');
+      n = Date.now() - (r.t || 0) < 600000 ? r.n || 0 : 0;
+      if (n >= 2) return;
+      sessionStorage.setItem('vzReload', JSON.stringify({
+        t: Date.now(),
+        n: n + 1
+      }));
+    } catch (e) {} // Schutz vor Endlosschleife
+    location.replace(location.pathname + '?v=' + Date.now());
+  };
   var renderKl = function renderKl() {
     $('#klBtns').innerHTML = KNAMES.map(function (k) {
       return "<button data-k=\"" + k + "\" style=\"--c:" + KFARBE[k] + "\" class=\"" + (k === KK ? 'on' : '') + "\">" + k + "</button>";
@@ -1090,36 +1155,35 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
     return 'Zeitraum: ' + (TF.from ? fD(TF.from) : 'Beginn') + ' bis ' + (TF.to ? fD(TF.to) : 'heute');
   };
   var reloadT = /*#__PURE__*/function () {
-    var _ref5 = _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime().mark(function _callee4(msg) {
-      return _regeneratorRuntime().wrap(function _callee4$(_context4) {
-        while (1) switch (_context4.prev = _context4.next) {
+    var _ref5 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee4(msg) {
+      var _t6, _t7;
+      return _regenerator().w(function (_context4) {
+        while (1) switch (_context4.p = _context4.n) {
           case 0:
             if (msg === void 0) {
               msg = true;
             }
-            _context4.prev = 1;
-            _context4.t0 = applyT;
-            _context4.next = 5;
+            _context4.p = 1;
+            _t6 = applyT;
+            _context4.n = 2;
             return api('data', {
               pin: TP,
               klasse: TCL
             });
-          case 5:
-            _context4.t1 = _context4.sent;
-            (0, _context4.t0)(_context4.t1);
+          case 2:
+            _t6(_context4.v);
             renderT();
             if (msg) toast('Daten aktualisiert');
-            _context4.next = 14;
+            _context4.n = 4;
             break;
-          case 11:
-            _context4.prev = 11;
-            _context4.t2 = _context4["catch"](1);
+          case 3:
+            _context4.p = 3;
+            _t7 = _context4.v;
             toast('Aktualisieren fehlgeschlagen – Internet prüfen.');
-          case 14:
-          case "end":
-            return _context4.stop();
+          case 4:
+            return _context4.a(2);
         }
-      }, _callee4, null, [[1, 11]]);
+      }, _callee4, null, [[1, 3]]);
     }));
     return function reloadT(_x3) {
       return _ref5.apply(this, arguments);
@@ -1221,7 +1285,7 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
     }).join('') + "</div></div>\n  " + pinCard() + "\n  <div class=\"card2\"><h3>Daten</h3><p class=\"hint\">Alle Ergebnisse werden ausschlie\xDFlich online in deiner Google-Tabelle (Blatt \u201ESpielrunden\u201C) gespeichert \u2013 nicht auf den iPads. Klasse " + TCL + ": " + D.sessions.length + " Spielrunden. Die Einstellungen gelten f\xFCr alle iPads dieser Klasse.</p>\n  <div class=\"tactions\"><button class=\"tbtn alt\" data-act=\"reload\">Daten aktualisieren</button><button class=\"tbtn danger\" data-act=\"wipe\">Alle Ergebnisse der Klasse " + TCL + " l\xF6schen</button></div></div>\n  <p class=\"hint\">" + VERSION + "</p>";
   };
   var pinCard = function pinCard() {
-    var hint = '<p class="hint" style="margin-top:10px">Zugang: Auf dem Startbildschirm den Titel „Die verliebten Zahlen“ 2 Sekunden gedrückt halten. Jede PIN muss anders sein.</p>';
+    var hint = '<p class="hint" style="margin-top:10px">Zugang: Auf dem Startbildschirm den Titel „Lernplattform 1. Klassen“ 2 Sekunden gedrückt halten. Jede PIN muss anders sein.</p>';
     if (TROLE !== 'admin') return "<div class=\"card2\"><h3>Deine PIN (Klasse " + TCL + ")</h3><div class=\"form\"><label>Neue PIN " + pinIn('pin_own') + "</label><button class=\"tbtn\" data-act=\"savepin\" data-for=\"own\">PIN speichern</button></div>" + hint + "</div>";
     return "<div class=\"card2\"><h3>Zug\xE4nge</h3><div class=\"form\">\n  <label><b style=\"min-width:150px\">Gesamtzugang (du)</b> " + pinIn('pin_admin') + " <button class=\"tbtn\" data-act=\"savepin\" data-for=\"admin\">Speichern</button></label>\n  " + KNAMES.map(function (k) {
       return "<label><b style=\"min-width:150px\">Klasse " + k + "</b> " + pinIn('pin_' + k) + " <button class=\"tbtn\" data-act=\"savepin\" data-for=\"" + k + "\">Speichern</button> <span class=\"status " + (TPINS[k] ? '' : 'ab') + "\">" + (TPINS[k] ? 'PIN vergeben' : 'noch keine PIN') + "</span></label>";
@@ -1252,7 +1316,7 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
       doc.text(P(t), 14, 15);
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(9);
-      doc.text('Die verliebten Zahlen', W - 14, 11, {
+      doc.text('Lernplattform 1. Klassen', W - 14, 11, {
         align: 'right'
       });
       doc.text(P(rangeText()), W - 14, 17, {
@@ -1365,9 +1429,9 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
         return;
       }
       y = h3(y, 'Nach Spielen');
-      y = tbl(y, ['Spiel', 'Gespielt', 'Aufgaben', 'Versuche', 'Fehler', 'Fehlerquote', 'Lernzeit', 'Sterne'], games.map(function (_ref10) {
-        var g = _ref10.g,
-          r = _ref10.r;
+      y = tbl(y, ['Spiel', 'Gespielt', 'Aufgaben', 'Versuche', 'Fehler', 'Fehlerquote', 'Lernzeit', 'Sterne'], games.map(function (_ref0) {
+        var g = _ref0.g,
+          r = _ref0.r;
         return [g.title, r.n, r.tasks, r.att, r.err, pct(r.err, r.att), dur(r.time), (D.best[c.id + '|' + g.id] || 0) + ' / 3'];
       }));
       y = h3(y, 'Alle Spielrunden');
@@ -1376,9 +1440,9 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
       }));
       if (errs.length) {
         y = h3(y, 'Häufigste Fehler');
-        tbl(y, ['Aufgabe -> falsche Antwort', 'Anzahl'], errs.map(function (_ref11) {
-          var k = _ref11[0],
-            v = _ref11[1];
+        tbl(y, ['Aufgabe -> falsche Antwort', 'Anzahl'], errs.map(function (_ref1) {
+          var k = _ref1[0],
+            v = _ref1[1];
           return [P(k), v];
         }), {
           columnStyles: {
@@ -1418,7 +1482,10 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
      In start(): A.task('Aufgabe') -> A.answer(gegeben, richtig) -> A.solved() bzw. A.step(nächsteRunde)
      Die Auswertung (Versuche, Fehler, Zeit) passiert dann automatisch.
      =================================================================== */
-  var VERSION = 'Version 1.7 · Dezember 2026 · Rechnen & Lesen';
+  var VERSION = 'Version 1.8 · Dezember 2026 · Lernplattform';
+  /* Bei jeder Änderung APP hochzählen UND denselben Wert in version.json eintragen.
+     Ältere iPads laden dann die neue Version automatisch nach. */
+  var APP = '1.8.0';
   /* KLASSENLISTEN – fest hinterlegt. Bilder: 1a im Ordner „bilder“, 1b in „bilder/1b“, 1c in „bilder/1c“ (01.png, 02.png …) */
   var KL = function KL(k, idp, dir, names) {
     return names.map(function (name, i) {
@@ -2582,7 +2649,7 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
     say: 'Welche Zahl fehlt? Pass auf: Plus und Minus sind gemischt!',
     start(el, A) {
       var lastK = '';
-      var _round10 = function round() {
+      var _round0 = function round() {
         var a, b, c, op, f, k;
         do {
           op = Math.random() < .5 ? '+' : MINUS;
@@ -2612,11 +2679,11 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
           y.textContent = x;
           y.classList.add('ok');
           A.later(function () {
-            return A.step(_round10);
+            return A.step(_round0);
           }, 1000);
         });
       };
-      _round10();
+      _round0();
     }
   }, /* ---------- DEUTSCH: LESEN ---------- */
   {
@@ -2633,7 +2700,7 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
         return BUCHST.indexOf(b.w[0]) >= 0;
       }));
       var first = true;
-      var _round11 = function round() {
+      var _round1 = function round() {
         var p = next(),
           L = p.w[0],
           o = shuffle([L].concat(shuffle(BUCHST.filter(function (x) {
@@ -2652,11 +2719,11 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
           el.querySelector('.wd').innerHTML = "<b class=\"anl\">" + L + "</b>" + p.w.slice(1);
           say(p.w, true);
           A.later(function () {
-            return A.step(_round11);
+            return A.step(_round1);
           }, 1500);
         });
       };
-      _round11();
+      _round1();
     }
   }, {
     id: 'silben',
@@ -2674,7 +2741,7 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
       var syl = function syl() {
         return pick(SILBC) + pick(SILBV);
       };
-      var _round12 = function round() {
+      var _round10 = function round() {
         var zwei = G.sess.solved >= Math.floor(tot / 2);
         var w, o;
         if (!zwei) {
@@ -2702,7 +2769,7 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
           while (_s.size < 4) _s.add(syl() + syl());
           o = shuffle(Array.from(_s));
         }
-        if (w === last) return _round12();
+        if (w === last) return _round10();
         last = w;
         var spoken = w[0].toUpperCase() + w.slice(1);
         A.task("h\xF6rt \u201E" + w + "\u201C");
@@ -2716,7 +2783,7 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
         first = false;
         onPick(el, '.wopt', w, function () {
           return A.later(function () {
-            return A.step(_round12);
+            return A.step(_round10);
           }, 1000);
         }, function () {
           return A.later(function () {
@@ -2724,7 +2791,7 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
           }, 500);
         });
       };
-      _round12();
+      _round10();
     }
   }, {
     id: 'echt',
@@ -2738,7 +2805,7 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
     start(el, A) {
       var nE = deckOf(ECHT),
         nQ = deckOf(QUATSCH);
-      var _round13 = function round() {
+      var _round11 = function round() {
         var real = Math.random() < .5,
           w = real ? nE() : nQ();
         A.task("echt? " + w);
@@ -2757,12 +2824,12 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
             fb.className = 'fb ' + (ok ? 'ok' : 'no');
             say(w, true);
             A.later(function () {
-              return A.step(_round13, ok);
+              return A.step(_round11, ok);
             }, ok ? 1300 : 2400);
           };
         });
       };
-      _round13();
+      _round11();
     }
   }, {
     id: 'bildwort',
@@ -2775,7 +2842,7 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
     say: 'Welches Wort passt zum Bild? Lies ganz genau!',
     start(el, A) {
       var next = deckOf(BILD);
-      var _round14 = function round() {
+      var _round12 = function round() {
         var p = next(),
           o = shuffle([p.w].concat(p.x));
         A.task("Bild " + p.w);
@@ -2785,11 +2852,11 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
         onPick(el, '.wopt', p.w, function () {
           say(p.w, true);
           A.later(function () {
-            return A.step(_round14);
+            return A.step(_round12);
           }, 1200);
         });
       };
-      _round14();
+      _round12();
     }
   }, {
     id: 'wortbau',
@@ -2805,7 +2872,7 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
         lang = deckOf(['Insel', 'Sonne', 'Welle', 'Melone', 'Ameise', 'Wasser', 'Lineal']);
       var first = true;
       var tot = G.sess.total;
-      var _round15 = function round() {
+      var _round13 = function round() {
         var w = (G.sess.solved < Math.ceil(tot / 2) ? kurz : lang)(),
           p = BW(w);
         var pos = 0,
@@ -2845,7 +2912,7 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
                 el.querySelector('.slots').classList.add('fertig');
                 say(w, true);
                 A.later(function () {
-                  return A.step(_round15, err === 0);
+                  return A.step(_round13, err === 0);
                 }, 1500);
               }
             } else {
@@ -2858,7 +2925,7 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
           };
         });
       };
-      _round15();
+      _round13();
     }
   }, {
     id: 'wblitz',
@@ -2872,7 +2939,7 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
     say: 'Schau genau! Das Wort ist nur kurz zu sehen. Welches Wort war es?',
     start(el, A) {
       var next = deckOf(GANZ);
-      var _round16 = function round() {
+      var _round14 = function round() {
         var w = next(),
           o = shuffle([w].concat(BLITZ[w]));
         A.task("Blitz " + w);
@@ -2896,13 +2963,13 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
           el.querySelector('[data-a=peek]').disabled = true;
           say(w, true);
           A.later(function () {
-            return A.step(_round16);
+            return A.step(_round14);
           }, 1200);
         }, function () {
           return flash(1000);
         });
       };
-      _round16();
+      _round14();
     }
   }, {
     id: 'satzbild',
@@ -2915,7 +2982,7 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
     say: 'Lies den Satz. Welches Bild passt dazu?',
     start(el, A) {
       var next = deckOf(SATZBILD);
-      var _round17 = function round() {
+      var _round15 = function round() {
         var t = next(),
           inS = function inS(w) {
             return t.s.toLowerCase().indexOf(w.toLowerCase()) >= 0;
@@ -2932,11 +2999,11 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
         onPick(el, '.popt', t.b, function () {
           say(t.s, true);
           A.later(function () {
-            return A.step(_round17);
+            return A.step(_round15);
           }, 1800);
         });
       };
-      _round17();
+      _round15();
     }
   }, {
     id: 'quatsch',
@@ -2949,7 +3016,7 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
     say: 'Lies den Satz genau. Stimmt das, oder ist es Quatsch?',
     start(el, A) {
       var next = deckOf(SAETZE);
-      var _round18 = function round() {
+      var _round16 = function round() {
         var t = next();
         A.task(t.s);
         el.innerHTML = "<div class=\"satz\">" + t.s + "</div><div class=\"yn eq2\"><button data-v=\"1\"><span class=\"yic\">\uD83D\uDC4D</span><span>Das stimmt</span></button><button data-v=\"0\"><span class=\"yic\">\uD83E\uDD2A</span><span>Quatsch!</span></button></div><p class=\"fb\">&nbsp;</p>";
@@ -2967,12 +3034,12 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
             fb.className = 'fb ' + (ok ? 'ok' : 'no');
             say(t.s, true);
             A.later(function () {
-              return A.step(_round18, ok);
+              return A.step(_round16, ok);
             }, ok ? 1500 : 2600);
           };
         });
       };
-      _round18();
+      _round16();
     }
   }, {
     id: 'vorlesen',
@@ -2989,7 +3056,7 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
         lv = VORLESE.map(function (l) {
           return deckOf(l);
         });
-      var _round19 = function round() {
+      var _round17 = function round() {
         var s = G.sess.solved,
           stufe = Math.min(3, Math.floor(s * 4 / tot)),
           t = lv[stufe]();
@@ -3011,7 +3078,7 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
               return x.disabled = true;
             });
             A.later(function () {
-              return A.step(_round19);
+              return A.step(_round17);
             }, 700);
           } else {
             bew.hidden = true;
@@ -3019,18 +3086,31 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
           }
         };
       };
-      _round19();
+      _round17();
     }
   }];
 
   /* ================= Start & Menü ================= */
   var duoI = 0;
   setInterval(function () {
-    var P = [[3, 7], [4, 6], [2, 8], [1, 9], [5, 5]];
+    var P = ['3+7', '4+6', '2+8', '1+9', '5+5'],
+      L = ['A', 'M', 'O', 'L', 'S'];
     duoI = (duoI + 1) % P.length;
-    $('#nL').textContent = P[duoI][0];
-    $('#nR').textContent = P[duoI][1];
+    var e = $('#eq'),
+      l = $('#lt');
+    if (e) e.textContent = P[duoI];
+    if (l) l.textContent = L[duoI];
   }, 2600);
+  /* Automatische Aktualisierung: ältere iPads (Home-Bildschirm-App) behalten sonst oft eine alte Version im Speicher. */
+  var UPD = false;
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') checkUpdate();
+  });
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted) checkUpdate();
+  });
+  setInterval(checkUpdate, 5 * 60 * 1000);
+  setTimeout(checkUpdate, 1500);
   $('#klBtns').onclick = function (e) {
     var b = e.target.closest('button');
     if (!b) return;
@@ -3299,142 +3379,141 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
     });
   });
   $('#tMain').addEventListener('click', /*#__PURE__*/function () {
-    var _ref9 = _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime().mark(function _callee5(e) {
-      var t, a, n, c, w, inp, p;
-      return _regeneratorRuntime().wrap(function _callee5$(_context5) {
-        while (1) switch (_context5.prev = _context5.next) {
+    var _ref9 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee5(e) {
+      var t, a, n, c, w, inp, p, _t8, _t9;
+      return _regenerator().w(function (_context5) {
+        while (1) switch (_context5.p = _context5.n) {
           case 0:
             t = e.target.closest('[data-act]');
             if (t) {
-              _context5.next = 3;
+              _context5.n = 1;
               break;
             }
-            return _context5.abrupt("return");
-          case 3:
+            return _context5.a(2);
+          case 1:
             a = t.dataset.act;
             if (!(a === 'kid')) {
-              _context5.next = 11;
+              _context5.n = 2;
               break;
             }
             TK = t.dataset.id;
             TT = 'kid';
             renderT();
             window.scrollTo(0, 0);
-            _context5.next = 67;
+            _context5.n = 17;
             break;
-          case 11:
+          case 2:
             if (!(a === 'log')) {
-              _context5.next = 16;
+              _context5.n = 3;
               break;
             }
             n = t.nextElementSibling;
             n.hidden = !n.hidden;
-            _context5.next = 67;
+            _context5.n = 17;
             break;
-          case 16:
+          case 3:
             if (!(a === 'pdfclass')) {
-              _context5.next = 23;
+              _context5.n = 5;
               break;
             }
             if (D.children.length) {
-              _context5.next = 20;
+              _context5.n = 4;
               break;
             }
             toast('Für diese Klasse sind noch keine Kinder eingetragen.');
-            return _context5.abrupt("return");
-          case 20:
+            return _context5.a(2);
+          case 4:
             makePDF(D.children.map(function (c) {
               return c.id;
             }), 'Klassenauswertung-' + TCL);
-            _context5.next = 67;
+            _context5.n = 17;
             break;
-          case 23:
+          case 5:
             if (!(a === 'pdfkid')) {
-              _context5.next = 28;
+              _context5.n = 6;
               break;
             }
             c = D.children.find(function (c) {
               return c.id === TK;
             });
             makePDF([TK], 'Auswertung-' + c.name);
-            _context5.next = 67;
+            _context5.n = 17;
             break;
-          case 28:
+          case 6:
             if (!(a === 'reload')) {
-              _context5.next = 32;
+              _context5.n = 7;
               break;
             }
             reloadT();
-            _context5.next = 67;
+            _context5.n = 17;
             break;
-          case 32:
+          case 7:
             if (!(a === 'savepin')) {
-              _context5.next = 51;
+              _context5.n = 12;
               break;
             }
             w = t.dataset.for, inp = $('#pin_' + w), p = inp.value.trim();
             if (/^\d{4}$/.test(p)) {
-              _context5.next = 37;
+              _context5.n = 8;
               break;
             }
             toast('Die PIN muss genau 4 Ziffern haben.');
-            return _context5.abrupt("return");
-          case 37:
-            _context5.prev = 37;
-            _context5.next = 40;
+            return _context5.a(2);
+          case 8:
+            _context5.p = 8;
+            _context5.n = 9;
             return api('save', {
               pin: TP,
               newPin: p,
               pinFor: w === 'own' ? TCL : w
             });
-          case 40:
+          case 9:
             if (w === 'own' || w === 'admin') TP = p;else TPINS[w] = true;
             inp.value = '';
             renderT();
             toast(w === 'own' || w === 'admin' ? 'Deine neue PIN ist gespeichert' : 'PIN für Klasse ' + w + ' gespeichert');
-            _context5.next = 49;
+            _context5.n = 11;
             break;
-          case 46:
-            _context5.prev = 46;
-            _context5.t0 = _context5["catch"](37);
-            toast(_context5.t0.message === 'pinvergeben' ? 'Diese PIN ist schon vergeben – bitte eine andere wählen.' : 'Speichern fehlgeschlagen – Internet prüfen.');
-          case 49:
-            _context5.next = 67;
+          case 10:
+            _context5.p = 10;
+            _t8 = _context5.v;
+            toast(_t8.message === 'pinvergeben' ? 'Diese PIN ist schon vergeben – bitte eine andere wählen.' : 'Speichern fehlgeschlagen – Internet prüfen.');
+          case 11:
+            _context5.n = 17;
             break;
-          case 51:
+          case 12:
             if (!(a === 'wipe')) {
-              _context5.next = 67;
+              _context5.n = 17;
               break;
             }
-            _context5.next = 54;
+            _context5.n = 13;
             return ask('Wirklich ALLE Ergebnisse der Klasse ' + TCL + ' im Online-Speicher löschen? Das kann nicht rückgängig gemacht werden.', 'Ja, löschen');
-          case 54:
-            if (!_context5.sent) {
-              _context5.next = 67;
+          case 13:
+            if (!_context5.v) {
+              _context5.n = 17;
               break;
             }
-            _context5.prev = 55;
-            _context5.next = 58;
+            _context5.p = 14;
+            _context5.n = 15;
             return api('wipe', {
               pin: TP,
               klasse: TCL
             });
-          case 58:
+          case 15:
             D.sessions = [];
             D.best = {};
             renderT();
             toast('Alle Ergebnisse gelöscht');
-            _context5.next = 67;
+            _context5.n = 17;
             break;
-          case 64:
-            _context5.prev = 64;
-            _context5.t1 = _context5["catch"](55);
+          case 16:
+            _context5.p = 16;
+            _t9 = _context5.v;
             toast('Löschen fehlgeschlagen – Internet prüfen.');
-          case 67:
-          case "end":
-            return _context5.stop();
+          case 17:
+            return _context5.a(2);
         }
-      }, _callee5, null, [[37, 46], [55, 64]]);
+      }, _callee5, null, [[14, 16], [8, 10]]);
     }));
     return function (_x4) {
       return _ref9.apply(this, arguments);

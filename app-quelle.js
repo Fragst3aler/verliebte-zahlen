@@ -10,7 +10,10 @@
    In start(): A.task('Aufgabe') -> A.answer(gegeben, richtig) -> A.solved() bzw. A.step(nächsteRunde)
    Die Auswertung (Versuche, Fehler, Zeit) passiert dann automatisch.
    =================================================================== */
-const VERSION='Version 1.7 · Dezember 2026 · Rechnen & Lesen';
+const VERSION='Version 1.8 · Dezember 2026 · Lernplattform';
+/* Bei jeder Änderung APP hochzählen UND denselben Wert in version.json eintragen.
+   Ältere iPads laden dann die neue Version automatisch nach. */
+const APP='1.8.0';
 /* KLASSENLISTEN – fest hinterlegt. Bilder: 1a im Ordner „bilder“, 1b in „bilder/1b“, 1c in „bilder/1c“ (01.png, 02.png …) */
 const KL=(k,idp,dir,names)=>names.map((name,i)=>{const nr=String(i+1).padStart(2,'0');return{id:idp+nr,name,img:dir+nr+'.png',k}});
 const KLASSEN={
@@ -69,7 +72,7 @@ const heart=(v,c='#ff4f7b',cls='')=>`<svg class="hs ${cls}" viewBox="0 0 100 94"
 const STAR='<path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7-6.3-3.9-6.3 3.9 1.7-7L2 9.5l7.1-.6z"/>';
 const BUBC=['#ff4f7b','#4fb3e8','#21b89a','#8c6cf0','#ff8a3d','#e0a800','#d9468f'];
 
-function show(id){if(id!=='done')document.querySelectorAll('.conf').forEach(e=>e.remove());document.querySelectorAll('.screen').forEach(e=>e.classList.toggle('on',e.id===id));window.scrollTo(0,0)}
+function show(id){if(id!=='done')document.querySelectorAll('.conf').forEach(e=>e.remove());document.querySelectorAll('.screen').forEach(e=>e.classList.toggle('on',e.id===id));window.scrollTo(0,0);if(typeof UPD!=='undefined'&&UPD&&id==='start')setTimeout(tryReload,300)}
 let tt;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),3200)}
 function ask(text,yes='OK'){return new Promise(r=>{$('#askText').textContent=text;$('#askYes').textContent=yes;const m=$('#askModal');m.classList.add('on');const done=v=>{m.classList.remove('on');r(v)};$('#askYes').onclick=()=>done(true);$('#askNo').onclick=()=>done(false)})}
 
@@ -397,7 +400,21 @@ const GAMES=[
 ];
 
 /* ================= Start & Menü ================= */
-let duoI=0;setInterval(()=>{const P=[[3,7],[4,6],[2,8],[1,9],[5,5]];duoI=(duoI+1)%P.length;$('#nL').textContent=P[duoI][0];$('#nR').textContent=P[duoI][1]},2600);
+let duoI=0;setInterval(()=>{const P=['3+7','4+6','2+8','1+9','5+5'],L=['A','M','O','L','S'];duoI=(duoI+1)%P.length;const e=$('#eq'),l=$('#lt');if(e)e.textContent=P[duoI];if(l)l.textContent=L[duoI]},2600);
+/* Automatische Aktualisierung: ältere iPads (Home-Bildschirm-App) behalten sonst oft eine alte Version im Speicher. */
+let UPD=false;
+function checkUpdate(){if(!UPD){try{const x=new XMLHttpRequest();x.open('GET','version.json?t='+Date.now(),true);
+  x.onload=()=>{try{const v=JSON.parse(x.responseText).app;if(v&&v!==APP){UPD=true;tryReload()}}catch(e){}};x.send()}catch(e){}}
+  else tryReload()}
+function tryReload(){if(!UPD)return;const cur=document.querySelector('.screen.on');
+  if(G||!cur||cur.id!=='start')return;   // nur auf dem Startbildschirm, nie mitten im Spiel
+  if(Q.size){flush();setTimeout(tryReload,5000);return}     // erst alle Ergebnisse senden
+  let n=0;try{const r=JSON.parse(sessionStorage.getItem('vzReload')||'{}');n=(Date.now()-(r.t||0)<600000)?(r.n||0):0;if(n>=2)return;
+    sessionStorage.setItem('vzReload',JSON.stringify({t:Date.now(),n:n+1}))}catch(e){}   // Schutz vor Endlosschleife
+  location.replace(location.pathname+'?v='+Date.now())}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
+window.addEventListener('pageshow',e=>{if(e.persisted)checkUpdate()});
+setInterval(checkUpdate,5*60*1000);setTimeout(checkUpdate,1500);
 function renderKl(){$('#klBtns').innerHTML=KNAMES.map(k=>`<button data-k="${k}" style="--c:${KFARBE[k]}" class="${k===KK?'on':''}">${k}</button>`).join('')}
 function resetPick(){CH=null;$('#pickAv').textContent='?';$('#goBtn').disabled=true;const n=KK?KLASSEN[KK].length:0;
   $('#pickName').textContent=!KK?'Zuerst die Klasse wählen':n?'Wer bist du? Tippe hier!':'Für diese Klasse sind noch keine Kinder eingetragen';$('#pickBtn').disabled=!n}
@@ -509,7 +526,7 @@ function tSet(){const st=D.settings;
   <p class="hint">${VERSION}</p>`}
 
 const pinIn=id=>`<input id="${id}" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4 Ziffern" style="width:130px">`;
-function pinCard(){const hint='<p class="hint" style="margin-top:10px">Zugang: Auf dem Startbildschirm den Titel „Die verliebten Zahlen“ 2 Sekunden gedrückt halten. Jede PIN muss anders sein.</p>';
+function pinCard(){const hint='<p class="hint" style="margin-top:10px">Zugang: Auf dem Startbildschirm den Titel „Lernplattform 1. Klassen“ 2 Sekunden gedrückt halten. Jede PIN muss anders sein.</p>';
   if(TROLE!=='admin')return `<div class="card2"><h3>Deine PIN (Klasse ${TCL})</h3><div class="form"><label>Neue PIN ${pinIn('pin_own')}</label><button class="tbtn" data-act="savepin" data-for="own">PIN speichern</button></div>${hint}</div>`;
   return `<div class="card2"><h3>Zugänge</h3><div class="form">
   <label><b style="min-width:150px">Gesamtzugang (du)</b> ${pinIn('pin_admin')} <button class="tbtn" data-act="savepin" data-for="admin">Speichern</button></label>
@@ -538,7 +555,7 @@ const P=s=>String(s).replace(/→/g,'->').replace(/[–—]/g,'-').replace(/[^\x
 function makePDF(ids,fname){const J=window.jspdf;if(!J||!J.jsPDF){toast('PDF-Funktion nicht geladen – bitte Internetverbindung prüfen und Seite neu laden.');return}
   const doc=new J.jsPDF({unit:'mm',format:'a4'}),W=210,rose=[255,79,123],ink=[43,35,64];let first=true;
   const head=t=>{if(!first)doc.addPage();first=false;doc.setFillColor(...rose);doc.rect(0,0,W,24,'F');doc.setTextColor(255);doc.setFont('helvetica','bold');doc.setFontSize(17);doc.text(P(t),14,15);
-    doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text('Die verliebten Zahlen',W-14,11,{align:'right'});doc.text(P(rangeText()),W-14,17,{align:'right'});doc.setTextColor(...ink);return 34};
+    doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text('Lernplattform 1. Klassen',W-14,11,{align:'right'});doc.text(P(rangeText()),W-14,17,{align:'right'});doc.setTextColor(...ink);return 34};
   const tbl=(y,head,body,opt={})=>{doc.autoTable(Object.assign({startY:y,head:[head],body,theme:'striped',styles:{font:'helvetica',fontSize:9,cellPadding:2,textColor:ink},headStyles:{fillColor:ink,textColor:255},margin:{left:14,right:14}},opt));return doc.lastAutoTable.finalY+8};
   const h3=(y,t)=>{if(y>262){doc.addPage();y=20}doc.setFont('helvetica','bold');doc.setFontSize(12);doc.text(P(t),14,y);doc.setFont('helvetica','normal');return y+3};
   if(ids.length>1){let y=head('Klassenübersicht '+TCL);const ss=D.sessions.filter(inRange);
